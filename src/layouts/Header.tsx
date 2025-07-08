@@ -2,6 +2,7 @@ import { Button, Stack} from "@mui/material";
 import { NavLink } from "react-router-dom";
 
 const Header = ({})=>{
+    const whereWeAre = window.location.pathname; // the pathname of the app
 
     const styles = {
         img:{
@@ -21,7 +22,9 @@ const Header = ({})=>{
             <NavLink to={"/#features"} ><Button variant="text" > Features</Button></NavLink> 
             <NavLink to={"/"} ><Button variant="text" > Home</Button></NavLink> 
             <NavLink to={"/#faq"} ><Button variant="text" > Help</Button></NavLink>
-            <NavLink to={"/log-in"} ><Button variant="outlined" > Log in</Button></NavLink> 
+            <NavLink to={whereWeAre == "/log-in" ? "/sign-up" : "/log-in"} >
+                <Button variant="outlined" > {whereWeAre == "/log-in" ? "Sign up" : "Log in"} </Button>
+            </NavLink> 
         </Stack>
     )
 }
