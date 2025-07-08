@@ -1,4 +1,6 @@
-import { TextField, Button, Stack } from "@mui/material";
+import { TextField, Button, Stack, FormControl, InputLabel, OutlinedInput, InputAdornment, IconButton } from "@mui/material";
+import Visibility from '@mui/icons-material/Visibility';
+import VisibilityOff from '@mui/icons-material/VisibilityOff';
 import { useState, type FormEvent } from "react";
 
 const SignUpForm = ()=>{
@@ -6,6 +8,8 @@ const SignUpForm = ()=>{
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
+    const [showPasswords, setshowPasswords] = useState(false);
+    const [showCOnfirmationPasswords, setshowConfirmationPasswords] = useState(false);
     
     const handleSubmit = (e: FormEvent)=>{
         e.preventDefault();
@@ -33,8 +37,40 @@ const SignUpForm = ()=>{
             <Stack spacing={2}>
                 <TextField type="text" value={fullname} onChange={(e)=>handleValueChange(e.target.value, setFullname)} placeholder="Enter your full name" />
                 <TextField type="email" value={email} onChange={(e)=>handleValueChange(e.target.value, setEmail)} placeholder="Enter your email" />
-                <TextField type="password" value={password} onChange={(e)=>handleValueChange(e.target.value, setPassword)} placeholder="Enter a consistent password" />
-                <TextField type="password" value={confirmPassword} onChange={(e)=>handleValueChange(e.target.value, setConfirmPassword)} placeholder="Confirm the password" />
+                <FormControl>
+                    <OutlinedInput
+                    placeholder="Enter a consistent password"
+                    type={showPasswords ? "text" : "password"}
+                    value={password}
+                    onChange={(e)=>handleValueChange(e.target.value, setPassword)}
+                    endAdornment={
+                        <InputAdornment position="end">
+                            <IconButton onClick={()=>{setshowPasswords(!showPasswords)}}
+                            >
+                                {showPasswords ? <VisibilityOff /> : <Visibility />} 
+
+                            </IconButton>
+                        </InputAdornment>
+                    }
+                    ></OutlinedInput>
+                </FormControl>
+                <FormControl>
+                    <OutlinedInput
+                    placeholder="Confirm the password"
+                    type={showCOnfirmationPasswords ? "text" : "password"}
+                    value={confirmPassword}
+                    onChange={(e)=>handleValueChange(e.target.value, setConfirmPassword)} 
+                    endAdornment={
+                        <InputAdornment position="end">
+                            <IconButton onClick={()=>{setshowConfirmationPasswords(!showCOnfirmationPasswords)}}
+                            >
+                                {showCOnfirmationPasswords ? <VisibilityOff /> : <Visibility />} 
+
+                            </IconButton>
+                        </InputAdornment>
+                    }
+                    ></OutlinedInput>
+                </FormControl>
                 <Button type="submit" variant="contained" >Send</Button>
             </Stack>
         </form>
