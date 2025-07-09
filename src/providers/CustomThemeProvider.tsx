@@ -1,57 +1,10 @@
 import { useEffect, useState } from "react"
-import { CustomThemeContext } from "../../contexts/CustomThemeContext";
+import { CustomThemeContext } from "../contexts/CustomThemeContext";
 import { createTheme, CssBaseline, ThemeProvider } from "@mui/material";
-import { type Theme } from "@mui/material";
+import { themeInstances, themeKeyInLocalStorage } from "../helpers/ThemeConst";
 
 
 
-const themeKeyInLocalStorage = "selectedTheme";
-
-const goldLightTheme = createTheme({
-    palette:{
-        mode: "light",
-        primary: {
-            main: "#FFD700"
-        }
-    }
-});
-
-const goldDarkTheme = createTheme({
-    palette:{
-        mode: "dark",
-        primary: {
-            main: "#FFD700"
-        }
-    }
-});
-
-const blueDarkTheme = createTheme({
-    palette:{
-        mode: "dark"
-    }
-});
-
-
-const blueLightTheme = createTheme({
-    palette:{
-        mode: "light"
-    }
-});
-
-type NestedTable<T> = { [key: string]: { [key:string] : T } };
-
-
-
-const themeInstances: NestedTable<Theme> = {
-    blue: {
-        light: blueLightTheme,
-        dark: blueDarkTheme
-    },
-    gold: {
-        light: goldLightTheme,
-        dark: goldDarkTheme
-    } 
-};
 
 const getInitialTheme = ()=>{
 

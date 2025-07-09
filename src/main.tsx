@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import LogginPage from './pages/LogginPage'
 import SignUpPage from './pages/SignUpPage'
-import CustomThemeProvider from './components/providers/CustomThemeProvider'
+import CustomThemeProvider from './providers/CustomThemeProvider'
 
 
 createRoot(document.getElementById('root')!).render(
