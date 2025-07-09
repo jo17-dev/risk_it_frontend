@@ -1,5 +1,6 @@
 import { Button, Stack} from "@mui/material";
 import { NavLink } from "react-router-dom";
+import MenuListComposition from "../components/buttons/MenuListComposition";
 
 const Header = ({})=>{
     const whereWeAre = window.location.pathname; // the pathname of the app
@@ -12,11 +13,13 @@ const Header = ({})=>{
             marginInline: "auto"
         },
         headerContainer: {
-            paddingInline: "20%"
+            paddingInline: "20%",
+            marginTop: "1rem"
         }
     }
 
     return(
+
         <Stack direction={"row"} spacing={"auto"} sx={styles.headerContainer} >
             <img src={window.location.origin+"/risk_it_logo.svg"} style={styles.img} />
             <NavLink to={"/#features"} ><Button variant="text" > Features</Button></NavLink> 
@@ -24,7 +27,8 @@ const Header = ({})=>{
             <NavLink to={"/#faq"} ><Button variant="text" > Help</Button></NavLink>
             <NavLink to={whereWeAre == "/log-in" ? "/sign-up" : "/log-in"} >
                 <Button variant="outlined" > {whereWeAre == "/log-in" ? "Sign up" : "Log in"} </Button>
-            </NavLink> 
+            </NavLink>
+            <MenuListComposition />
         </Stack>
     )
 }
