@@ -13,7 +13,7 @@ const MenuListComposition = ()=> {
   const [open, setOpen] = React.useState(false);
   const anchorRef = React.useRef<HTMLButtonElement>(null);
 
-  const {currentTheme, setCurrentTheme} = React.useContext(CustomThemeContext)
+  const {setCurrentTheme} = React.useContext(CustomThemeContext);
 
   const handleToggle = () => {
     setOpen((prevOpen) => !prevOpen);

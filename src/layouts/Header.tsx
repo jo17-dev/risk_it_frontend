@@ -1,15 +1,9 @@
-import { Button, createTheme, FormControl, InputLabel, MenuItem, Select, Stack, ThemeProvider, Typography} from "@mui/material";
-import { useContext, useState, type ChangeEvent } from "react";
+import { Button, Stack} from "@mui/material";
 import { NavLink } from "react-router-dom";
 import MenuListComposition from "../components/buttons/MenuListComposition";
-import { CustomThemeContext } from "../contexts/CustomThemeContext";
 
 const Header = ({})=>{
     const whereWeAre = window.location.pathname; // the pathname of the app
-
-
-
-    const {currentTheme} = useContext(CustomThemeContext);
 
     const styles = {
         img:{
