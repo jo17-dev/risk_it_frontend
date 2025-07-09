@@ -4,7 +4,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import LogginPage from './pages/LogginPage'
 import SignUpPage from './pages/SignUpPage'
 import CustomThemeProvider from './providers/CustomThemeProvider'
-
+import DashboardPage from './pages/DashboardPage'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -14,6 +14,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path='/' Component={LogginPage} />
           <Route path='/log-in' Component={LogginPage} />
           <Route path='/sign-up' Component={SignUpPage} />
+          <Route path='/dashboard' Component={DashboardPage} />
         </Routes>
       </BrowserRouter>
       </CustomThemeProvider>

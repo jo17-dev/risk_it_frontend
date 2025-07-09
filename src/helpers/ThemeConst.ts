@@ -8,7 +8,7 @@ export const goldLightTheme = createTheme({
     palette:{
         mode: "light",
         primary: {
-            main: "#FFD700"
+            main: "#e6c300"
         }
     }
 });
@@ -17,21 +17,27 @@ export const goldDarkTheme = createTheme({
     palette:{
         mode: "dark",
         primary: {
-            main: "#FFD700"
+            main: "#cca300"
         }
     }
 });
 
 export const blueDarkTheme = createTheme({
     palette:{
-        mode: "dark"
+        mode: "dark",
+        primary: {
+            main: "#465EAC"
+        }
     }
 });
 
 
 export const blueLightTheme = createTheme({
     palette:{
-        mode: "light"
+        mode: "light",
+        primary: {
+            main: "#2F55D4"
+        }
     }
 });
 
