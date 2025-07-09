@@ -15,6 +15,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path='/log-in' Component={LogginPage} />
           <Route path='/sign-up' Component={SignUpPage} />
           <Route path='/dashboard' Component={DashboardPage} />
+          <Route path='/dashboard/subscriptions' Component={DashboardPage} />
         </Routes>
       </BrowserRouter>
       </CustomThemeProvider>

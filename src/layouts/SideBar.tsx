@@ -17,6 +17,8 @@ import StorefrontIcon from '@mui/icons-material/Storefront';
 import ViewListIcon from '@mui/icons-material/ViewList';
 import PendingActionsIcon from '@mui/icons-material/PendingActions';
 import { useState } from "react";
+import SideBarItem from "../components/buttons/SideBarItem";
+import AddIcon from '@mui/icons-material/Add';
 
 const SideBar = ()=>{
     const theme = useTheme();
@@ -43,12 +45,12 @@ const SideBar = ()=>{
             <img src={whiteCompleteLogoPath} style={styles.mainLogo} />
             <List>
                 <ListItem disablePadding>
-                    <ListItemButton>
+                    <SideBarItem to="/dashboard/insights" >
                         <ListItemIcon>
                             <InsightsIcon />
                         </ListItemIcon>
                         <ListItemText primary="Insights" />
-                    </ListItemButton>
+                    </SideBarItem>
                 </ListItem>
                 <ListItem disablePadding>
                     <ListItemButton onClick={()=>{setCopyTradesOpen(!copyTradesOpen)}}>
@@ -62,20 +64,28 @@ const SideBar = ()=>{
                 <Collapse in={copyTradesOpen} unmountOnExit>
                         <List sx={{paddingLeft: "1.4rem"}} component="div" disablePadding>
                             <ListItem disablePadding>
-                                <ListItemButton>
+                                <SideBarItem to="/dashboard/trades/currents">
+                                    <ListItemIcon>
+                                        <PendingActionsIcon color="info" />
+                                    </ListItemIcon>
+                                    <ListItemText primary="Current trades" />
+                                </SideBarItem>
+                            </ListItem>
+                            <ListItem disablePadding>
+                                <SideBarItem to="/dashboard/trades">
                                     <ListItemIcon>
                                         <PendingActionsIcon color="info" />
                                     </ListItemIcon>
                                     <ListItemText primary="Trades history" />
-                                </ListItemButton>
+                                </SideBarItem>
                             </ListItem>
                             <ListItem disablePadding>
-                                <ListItemButton>
+                                <SideBarItem to="/dashboard/subscriptions" >
                                     <ListItemIcon>
                                         <ViewListIcon color="info" />
                                     </ListItemIcon>
                                     <ListItemText primary="List subscriptions" />
-                                </ListItemButton>
+                                </SideBarItem>
                             </ListItem>
                         </List>
                 </Collapse>
@@ -91,30 +101,30 @@ const SideBar = ()=>{
                 <Collapse in={providersOpen} unmountOnExit>
                         <List sx={{paddingLeft: "1.4rem"}} component="div" disablePadding>
                             <ListItem disablePadding>
-                                <ListItemButton>
+                                <SideBarItem to="/dashboard/providers">
                                     <ListItemIcon>
                                         <ViewListIcon color="info" />
                                     </ListItemIcon>
                                     <ListItemText primary="My providers" />
-                                </ListItemButton>
+                                </SideBarItem>
                             </ListItem>
                             <ListItem disablePadding>
-                                <ListItemButton>
+                                <SideBarItem to="/dashboard/providers/add">
                                     <ListItemIcon>
-                                        <ConnectWithoutContactIcon color="info" />
+                                        <AddIcon color="info" />
                                     </ListItemIcon>
                                     <ListItemText primary="Add a provider" />
-                                </ListItemButton>
+                                </SideBarItem>
                             </ListItem>
                         </List>
                 </Collapse>
                 <ListItem disablePadding >
-                    <ListItemButton >
-                        <ListItemIcon>
+                    <SideBarItem to="/dashboard/my_plans">
+                        <ListItemIcon >
                             <RequestQuoteIcon />
                         </ListItemIcon>
                         <ListItemText primary="My plans" />
-                    </ListItemButton>
+                    </SideBarItem>
                 </ListItem>
                 <ListItem disablePadding onClick={()=>{setSignalOpen(!signalOpen)}}>
                     <ListItemButton>
@@ -128,20 +138,20 @@ const SideBar = ()=>{
                 <Collapse in={signalOpen} unmountOnExit>
                         <List sx={{paddingLeft: "1.4rem"}} component="div" disablePadding>
                             <ListItem disablePadding>
-                                <ListItemButton>
+                                <SideBarItem to="/dashboard/signals">
                                     <ListItemIcon>
                                         <ViewListIcon color="info" />
                                     </ListItemIcon>
                                     <ListItemText primary="My signals" />
-                                </ListItemButton>
+                                </SideBarItem>
                             </ListItem>
                             <ListItem disablePadding>
-                                <ListItemButton>
+                                <SideBarItem to={"/dashboard/signals/market"} >
                                     <ListItemIcon>
                                         <StorefrontIcon color="info" />
                                     </ListItemIcon>
                                     <ListItemText primary="Signal market" />
-                                </ListItemButton>
+                                </SideBarItem>
                             </ListItem>
                         </List>
                 </Collapse>                    
@@ -149,38 +159,37 @@ const SideBar = ()=>{
             <Divider />
             <List>
                 <ListItem disablePadding>
-                    <ListItemButton>
+                    <SideBarItem to={"/dashboard/my_account"} >
                         <ListItemIcon>
                             <AccountBoxIcon />
                         </ListItemIcon>
                         <ListItemText primary="My account" />
-                    </ListItemButton>
+                    </SideBarItem>
                 </ListItem>
                 <ListItem disablePadding>
-                    <ListItemButton>
+                    <SideBarItem to={"/dashboard/faq"} >
                         <ListItemIcon>
                             <QuizIcon />
                         </ListItemIcon>
                         <ListItemText primary="FAQ" />
-                    </ListItemButton>
+                    </SideBarItem>
                 </ListItem>
                 <ListItem disablePadding>
-                    <ListItemButton>
+                    <SideBarItem to={"/dashboard/live_help"} >
                         <ListItemIcon>
                             <ConnectWithoutContactIcon />
                         </ListItemIcon>
                         <ListItemText primary="Live Help" />
-                    </ListItemButton>
+                    </SideBarItem>
                 </ListItem>
                 <ListItem disablePadding >
-                    <ListItemButton >
+                    <SideBarItem to={"/dashboard/contact_us"} >
                         <ListItemIcon>
                             <ContactMailIcon />
                         </ListItemIcon>
                         <ListItemText primary="Contact us" />
-                    </ListItemButton>
+                    </SideBarItem>
                 </ListItem>
-                
             </List>
         </Stack>
         
