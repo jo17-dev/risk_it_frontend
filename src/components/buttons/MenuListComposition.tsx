@@ -9,7 +9,7 @@ import MenuList from '@mui/material/MenuList';
 import Stack from '@mui/material/Stack';
 import { CustomThemeContext } from '../../contexts/CustomThemeContext';
 
-const MenuListComposition = ()=> {
+const MenuListComposition = ( {sx={}}: {sx?:any} )=> {
   const [open, setOpen] = React.useState(false);
   const anchorRef = React.useRef<HTMLButtonElement>(null);
 
@@ -50,9 +50,10 @@ const MenuListComposition = ()=> {
   }, [open]);
 
   return (
-    <Stack direction="row" spacing={2}>
+    <Stack  direction="row" spacing={2}>
       <div>
         <Button
+          sx={sx}
           ref={anchorRef}
           id="composition-button"
           aria-controls={open ? 'composition-menu' : undefined}
