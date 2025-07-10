@@ -64,6 +64,7 @@ const MenuListComposition = ( {sx={}}: {sx?:any} )=> {
           Theme
         </Button>
         <Popper
+          sx={{zIndex: 4}}
           open={open}
           anchorEl={anchorRef.current}
           role={undefined}

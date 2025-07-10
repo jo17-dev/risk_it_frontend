@@ -1,9 +1,6 @@
-import { Typography } from "@mui/material"
-import { Link, useNavigate } from "react-router-dom";
+import { Typography } from "@mui/material";
 
 const Error404Page = ()=>{
-    
-    const navigate = useNavigate();
 
     return (
         <>

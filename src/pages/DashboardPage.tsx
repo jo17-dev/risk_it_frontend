@@ -1,15 +1,82 @@
-import { Stack } from "@mui/material";
+import {Stack} from "@mui/material";
 import Header from "../layouts/auth/Header";
 import SideBar from "../layouts/SideBar";
 import MainTitle from "../components/MainTitle";
+import type { Signal } from "../helpers/types";
+import type { GridColDef } from "@mui/x-data-grid";
+import DataTable from "../components/DataTable";
 
 const DashboardPage = ()=>{
+    const datasList:Signal[]  = [];
+    for(let i=0; i< 123; i++){
+        datasList.push(
+            {
+                id: (i+1).toString(),
+                pair: "ZEN/USDT",
+                tp: [1.2, 2.2, 2.6],
+                sl: 1.12,
+                entryUpperBorn: 1.13,
+                entryLowerBorn: 1.13,
+                createdAt: new Date(),
+                type: "Crypto"
+            }
+        )
+    }
+
+     const columns: GridColDef<Signal>[] = [
+        {
+            field: 'id',
+            headerName: 'ID',
+            width: 90,
+        },
+        {
+            field: 'pair',
+            headerName: 'Pair',
+            minWidth:100,
+            flex: 1,
+            align: 'center',
+            headerAlign: 'center'
+        },
+        {
+            field: 'entryUpperBorn',
+            headerName: 'Entry upper born',
+            minWidth:100,
+            flex: 1,
+            align: 'center',
+            headerAlign: 'center'
+        },
+        {
+            field: 'entryLowerBorn',
+            headerName: 'Entry Lower born',
+            minWidth:100,
+            flex: 1,
+            align: 'center',
+            headerAlign: 'center'
+        },
+        {
+            field: 'createdAt',
+            headerName: 'Created at',
+            minWidth:100,
+            flex: 1,
+            align: 'center',
+            headerAlign: 'center'
+        },
+        {
+            field: 'type',
+            headerName: 'Type',
+            minWidth:100,
+            flex: 1,
+            align: 'center',
+            headerAlign: 'center'
+        }
+    ];
     return(
         <Stack direction={"row"}>
             <SideBar />
             <Stack>
                 <Header />
                 <MainTitle content="Dashboard page" />
+                <DataTable rows={datasList} cols={columns} />
             </Stack>
         </Stack>
     )
