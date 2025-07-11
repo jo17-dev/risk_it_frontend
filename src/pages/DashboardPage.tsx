@@ -1,12 +1,30 @@
-import {Stack} from "@mui/material";
+import {Stack, Typography} from "@mui/material";
 import Header from "../layouts/auth/Header";
 import SideBar from "../layouts/SideBar";
 import MainTitle from "../components/MainTitle";
-import type { Signal } from "../helpers/types";
+import type { Signal, User } from "../helpers/types";
 import type { GridColDef } from "@mui/x-data-grid";
 import DataTable from "../components/DataTable";
-
+import { useContext, useEffect } from "react";
+import { UserAuthContext } from "../contexts/UserAuthContext";
 const DashboardPage = ()=>{
+
+    const {user, setUser} = useContext(UserAuthContext);
+
+    useEffect(()=>{
+        const actualUser: User = {
+            id: "34",
+            fullName: "joel b",
+            email: "deou@ouewd.dewde",
+            password: "password",
+            createdAt: new Date(),
+            updateAt: new Date()
+        };
+
+        setUser(actualUser);
+        
+    }, []);
+    
     const datasList:Signal[]  = [];
     for(let i=0; i< 123; i++){
         datasList.push(
@@ -77,6 +95,7 @@ const DashboardPage = ()=>{
                 <Header />
                 <MainTitle content="Dashboard page" />
                 <DataTable rows={datasList} cols={columns} />
+            <Typography > user email:  {user?.email} </Typography>
             </Stack>
         </Stack>
     )

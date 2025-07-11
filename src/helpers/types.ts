@@ -13,3 +13,12 @@ export type Signal = {
     createdAt: Date;
     type: string;
 }
+
+export type User = {
+    id: string,
+    fullName: string,
+    email: string,
+    password: string,
+    createdAt: Date,
+    updateAt: Date,
+}
