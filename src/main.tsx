@@ -4,18 +4,27 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import LogginPage from './pages/LogginPage'
 import SignUpPage from './pages/SignUpPage'
 import CustomThemeProvider from './providers/CustomThemeProvider'
-
+import DashboardPage from './pages/DashboardPage'
+import Error404Page from './pages/errors/Error404Page'
+import Error401Page from './pages/errors/Error401Page'
+import Error500Page from './pages/errors/Error500Page'
+import UserAuthProvider from './providers/UserAuthProvider'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
       <CustomThemeProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path='/' Component={LogginPage} />
-          <Route path='/log-in' Component={LogginPage} />
-          <Route path='/sign-up' Component={SignUpPage} />
-        </Routes>
-      </BrowserRouter>
+        <UserAuthProvider>
+          <BrowserRouter>
+            <Routes>
+              <Route path='/' Component={LogginPage} />
+              <Route path='/log-in' Component={LogginPage} />
+              <Route path='/sign-up' Component={SignUpPage} />
+              <Route path='/dashboard' Component={DashboardPage} />
+              <Route path='/dashboard/subscriptions' Component={DashboardPage} />
+              <Route path='*' Component={Error404Page} />
+            </Routes>
+          </BrowserRouter>
+        </UserAuthProvider>
       </CustomThemeProvider>
   </StrictMode>,
 )
