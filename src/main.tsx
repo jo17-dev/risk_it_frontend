@@ -9,6 +9,7 @@ import Error404Page from './pages/errors/Error404Page'
 import Error401Page from './pages/errors/Error401Page'
 import Error500Page from './pages/errors/Error500Page'
 import UserAuthProvider from './providers/UserAuthProvider'
+import ProvidersPage from './pages/ProvidersPage'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -21,6 +22,7 @@ createRoot(document.getElementById('root')!).render(
               <Route path='/sign-up' Component={SignUpPage} />
               <Route path='/dashboard' Component={DashboardPage} />
               <Route path='/dashboard/subscriptions' Component={DashboardPage} />
+              <Route path='/dashboard/providers' Component={ProvidersPage} />
               <Route path='*' Component={Error404Page} />
             </Routes>
           </BrowserRouter>

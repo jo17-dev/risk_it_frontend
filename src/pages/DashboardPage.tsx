@@ -24,7 +24,6 @@ const DashboardPage = ()=>{
         setUser(actualUser);
         
     }, []);
-    
     const datasList:Signal[]  = [];
     for(let i=0; i< 123; i++){
         datasList.push(
@@ -88,14 +87,24 @@ const DashboardPage = ()=>{
             headerAlign: 'center'
         }
     ];
+
+    
+    const styles = {
+        mainContentContainer: {
+            width: "95%",
+            marginInline: "auto"
+        }
+    }
     return(
         <Stack direction={"row"}>
             <SideBar />
             <Stack>
                 <Header />
-                <MainTitle content="Dashboard page" />
-                <DataTable rows={datasList} cols={columns} />
-            <Typography > user email:  {user?.email} </Typography>
+                <Stack sx={styles.mainContentContainer} >
+                    <MainTitle content="Dashboard page" />
+                    <DataTable rows={datasList} cols={columns} />
+                    <Typography > user email:  {user?.email} </Typography>
+                </Stack>
             </Stack>
         </Stack>
     )

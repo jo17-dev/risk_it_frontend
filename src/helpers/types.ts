@@ -22,3 +22,10 @@ export type User = {
     createdAt: Date,
     updateAt: Date,
 }
+
+export type Provider = {
+    id: string,
+    platformName: string,
+    createdAt: Date,
+    updatedAt: Date
+}

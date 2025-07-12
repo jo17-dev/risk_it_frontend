@@ -5,7 +5,7 @@ const DataTable = ({rows, cols}: { rows:Object[] ,cols:GridColDef[]})=>{
     const styles = {
         table: {
             maxHeight: '75vh',
-            width: "95%",
+            width: "100%",
             marginInline: "auto",
             marginTop: "1.5rem",
             zIndex: 0,
@@ -26,7 +26,7 @@ const DataTable = ({rows, cols}: { rows:Object[] ,cols:GridColDef[]})=>{
             }
             sx={{
                     '& .row-even': {
-                        backgroundColor: 'background.default',
+                        backgroundColor: 'background.paper',
                         '&:hover': {
                             backgroundColor: 'transparent',
                         },
