@@ -44,7 +44,7 @@ const SideBar = ()=>{
         <Stack spacing={5} sx={styles.mainContainer}>
             <img src={whiteCompleteLogoPath} style={styles.mainLogo} />
             <List>
-                <ListItem disablePadding>
+                <ListItem title="View your performances here" disablePadding>
                     <SideBarItem to="/dashboard/insights" >
                         <ListItemIcon>
                             <InsightsIcon />
@@ -63,7 +63,7 @@ const SideBar = ()=>{
                 </ListItem>
                 <Collapse in={copyTradesOpen} unmountOnExit>
                         <List sx={{paddingLeft: "1.4rem"}} component="div" disablePadding>
-                            <ListItem disablePadding>
+                            <ListItem title="View your ongoing trades here" disablePadding>
                                 <SideBarItem to="/dashboard/trades/currents">
                                     <ListItemIcon>
                                         <PendingActionsIcon color="info" />
@@ -71,20 +71,12 @@ const SideBar = ()=>{
                                     <ListItemText primary="Current trades" />
                                 </SideBarItem>
                             </ListItem>
-                            <ListItem disablePadding>
+                            <ListItem disablePadding title="View you trade history done from here">
                                 <SideBarItem to="/dashboard/trades">
                                     <ListItemIcon>
                                         <PendingActionsIcon color="info" />
                                     </ListItemIcon>
-                                    <ListItemText primary="Trades history" />
-                                </SideBarItem>
-                            </ListItem>
-                            <ListItem disablePadding>
-                                <SideBarItem to="/dashboard/subscriptions" >
-                                    <ListItemIcon>
-                                        <ViewListIcon color="info" />
-                                    </ListItemIcon>
-                                    <ListItemText primary="List subscriptions" />
+                                    <ListItemText  primary="Trades history" />
                                 </SideBarItem>
                             </ListItem>
                         </List>
@@ -100,7 +92,7 @@ const SideBar = ()=>{
                 </ListItem>
                 <Collapse in={providersOpen} unmountOnExit>
                         <List sx={{paddingLeft: "1.4rem"}} component="div" disablePadding>
-                            <ListItem disablePadding>
+                            <ListItem disablePadding title="View your personals & subscribed signals providers here">
                                 <SideBarItem to="/dashboard/providers">
                                     <ListItemIcon>
                                         <ViewListIcon color="info" />
@@ -108,12 +100,20 @@ const SideBar = ()=>{
                                     <ListItemText primary="My providers" />
                                 </SideBarItem>
                             </ListItem>
-                            <ListItem disablePadding>
+                            <ListItem disablePadding title="Add a new provider">
                                 <SideBarItem to="/dashboard/providers/add">
                                     <ListItemIcon>
                                         <AddIcon color="info" />
                                     </ListItemIcon>
                                     <ListItemText primary="Add a provider" />
+                                </SideBarItem>
+                            </ListItem>
+                            <ListItem disablePadding title="subscribe to an existing provider">
+                                <SideBarItem to={"/dashboard/providers/market"} >
+                                    <ListItemIcon>
+                                        <StorefrontIcon color="info" />
+                                    </ListItemIcon>
+                                    <ListItemText primary="Providers market" />
                                 </SideBarItem>
                             </ListItem>
                         </List>
@@ -143,14 +143,6 @@ const SideBar = ()=>{
                                         <ViewListIcon color="info" />
                                     </ListItemIcon>
                                     <ListItemText primary="My signals" />
-                                </SideBarItem>
-                            </ListItem>
-                            <ListItem disablePadding>
-                                <SideBarItem to={"/dashboard/signals/market"} >
-                                    <ListItemIcon>
-                                        <StorefrontIcon color="info" />
-                                    </ListItemIcon>
-                                    <ListItemText primary="Signal market" />
                                 </SideBarItem>
                             </ListItem>
                         </List>
