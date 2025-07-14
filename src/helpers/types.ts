@@ -20,7 +20,7 @@ export type User = {
     email: string,
     password: string,
     createdAt: Date,
-    updateAt: Date,
+    updatedAt: Date,
 }
 
 export type Provider = {
@@ -28,4 +28,13 @@ export type Provider = {
     platformName: string,
     createdAt: Date,
     updatedAt: Date
+}
+
+export type Trade = {
+    id: string,
+    signal: Signal,
+    amountTraded:number,
+    marge:number | undefined,
+    createdAt: Date,
+    updatedAt: Date,
 }

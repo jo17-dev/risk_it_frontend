@@ -11,6 +11,7 @@ import Error500Page from './pages/errors/Error500Page'
 import UserAuthProvider from './providers/UserAuthProvider'
 import ProvidersPage from './pages/ProvidersPage'
 import SignalsPage from './pages/SignalsPage'
+import CurrentTradesPage from './pages/CurrentTradesPage'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -25,6 +26,7 @@ createRoot(document.getElementById('root')!).render(
               <Route path='/dashboard/subscriptions' Component={DashboardPage} />
               <Route path='/dashboard/providers' Component={ProvidersPage} />
               <Route path='/dashboard/signals' Component={SignalsPage} />
+              <Route path='/dashboard/trades/currents' Component={CurrentTradesPage} />
               <Route path='*' Component={Error404Page} />
             </Routes>
           </BrowserRouter>
