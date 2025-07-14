@@ -63,6 +63,9 @@ const ProvidersPage = ()=>{
             flex: 1,
             align: 'center',
             headerAlign: 'center',
+            valueGetter: (_value, row)=>{
+                return row.createdAt.toLocaleTimeString()
+            }
         },
         {
             field: "updatedAt",
@@ -71,6 +74,9 @@ const ProvidersPage = ()=>{
             flex: 1,
             align: 'center',
             headerAlign: 'center',
+            valueGetter: (_value, row)=>{
+                return row.createdAt.toLocaleTimeString()
+            }
         },
         {
             field: "actions",
@@ -152,7 +158,7 @@ const ProvidersPage = ()=>{
             <Stack>
                 <Header />
                 <Stack sx={styles.mainContentContainer}>
-                    <MainTitle content="My providers list" />
+                    <MainTitle content="My providers" />
                     <Button 
                         variant="contained" 
                         sx={styles.btn} 

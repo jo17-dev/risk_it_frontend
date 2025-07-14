@@ -50,7 +50,7 @@ const DataTable = ({rows, cols}: { rows:Object[] ,cols:GridColDef[]})=>{
                 }
             }}
             pageSizeOptions={[5, 10, 30]}
-            disableRowSelectionOnClick
+            
         />
     )
 }
