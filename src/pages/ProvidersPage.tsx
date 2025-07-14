@@ -16,8 +16,7 @@ const ProvidersPage = ()=>{
 
     const [providers, setProviders] = useState<Provider[]>([]);
 
-    const [actionvalidated, setActionValidated] = useState<boolean | undefined>(undefined); // action that user has choosen on the modal ( yes or no)
-    const [modalDatas, setModalsData] = useState<string | number | any>(undefined);
+    const [modalDatas, setModalsData] = useState<string | number | any>(undefined); // datas that will be passed to confirm / cancel hanlder function in modal
 
 
     const [modalOpened, setModalOpened] = useState<boolean>(false); // modal opening state
@@ -30,13 +29,13 @@ const ProvidersPage = ()=>{
         })
     }
 
-    const handleDeleteItem = (id: GridRowId )=>{
+    const handleDeleteItem = (id: GridRowId )=>{ // delete btn handler (in the page)
         console.log("trying to delete item ", id);
         setModalsData(id.toString());
         setModalOpened(true);
     }
 
-    const handleEditItem = (id: GridRowId)=>{
+    const handleEditItem = (id: GridRowId)=>{ // edit but handleer (in the page)
         console.log("edit item wanted here ", id)
     }
 
