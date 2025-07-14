@@ -16,19 +16,24 @@ const ProvidersPage = ()=>{
 
     const [providers, setProviders] = useState<Provider[]>([]);
 
+    const [actionvalidated, setActionValidated] = useState<boolean | undefined>(undefined); // action that user has choosen on the modal ( yes or no)
+    const [modalDatas, setModalsData] = useState<string | number | any>(undefined);
 
-    const [modalOpened, setModalOpened] = useState<boolean>(false);
 
-    const handleDeleteItem = (id: GridRowId )=>{
-        console.log("delete item ", id);
+    const [modalOpened, setModalOpened] = useState<boolean>(false); // modal opening state
 
-        setModalOpened(true);
-
+    const deleteProvider = (id:string)=>{
         setProviders(()=>{
             return providers.filter(
                 (value)=> value.id != id
             )
         })
+    }
+
+    const handleDeleteItem = (id: GridRowId )=>{
+        console.log("trying to delete item ", id);
+        setModalsData(id.toString());
+        setModalOpened(true);
     }
 
     const handleEditItem = (id: GridRowId)=>{
@@ -159,7 +164,7 @@ const ProvidersPage = ()=>{
                             New
                         </Button>
                     <DataTable rows={providers} cols={columns} />
-                    <CustomisableModal open={modalOpened} setOpen={setModalOpened} />
+                    <CustomisableModal datas={modalDatas} open={modalOpened} setOpen={setModalOpened}  onActionCanceled={()=>{}} onActionconfirmed={deleteProvider} />
                 </Stack>
             </Stack>
         </Stack>

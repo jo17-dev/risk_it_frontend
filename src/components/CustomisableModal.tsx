@@ -1,14 +1,27 @@
 import { Button, Modal, Stack, Typography } from "@mui/material";
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 const CustomisableModal = (
-    {open, setOpen, onAcceptClicked, onRejectClicked}
+    {open, setOpen, onActionconfirmed, onActionCanceled, datas}
     :{
         open: boolean,
+        datas: any,
         setOpen: React.Dispatch<React.SetStateAction<boolean>>,
-        onAcceptClicked: ()=>void,
-        onRejectClicked: ()=>void
+        onActionconfirmed: (params:any)=>void,
+        onActionCanceled: (params:any)=>void
     }
 )=>{
+
+    const handleConfirmAction = ()=>{
+        console.log("confirmed");
+        onActionconfirmed(datas);
+        setOpen(false);
+    }
+
+    const handleCancelAction = ()=>{
+        console.log("cancel actions");
+        onActionCanceled(datas);
+        setOpen(false);
+    }
 
     const styles = {
         contentWrapper: {
@@ -19,11 +32,9 @@ const CustomisableModal = (
             padding: '0.5rem',
             borderRadius: '0.2rem',
             marginTop: "20vh",
-            border: "1px solid palette.error"
-
         },
         modalTopParent: {
-            backdropFilter: "blur(5px)"
+            backdropFilter: "blur(7px)"
         },
         btnContainer: {
             justifyContent: "flex-end"
@@ -45,15 +56,18 @@ const CustomisableModal = (
             <Stack sx={styles.contentWrapper} >
                 <Typography color="warning" variant="h5"  sx={styles.modalItem} > <WarningAmberIcon color="warning" /> Warning ! Irreversible action </Typography>
                 <Typography sx={styles.modalItem} > Do you really want to delete this provider ? You will not be able to recover it ( unless you recreate ) </Typography>
+                <Typography sx={styles.modalItem} > {datas} </Typography>
                 <Stack direction={"row"} spacing={1} sx={{...styles.btnContainer, ...styles.modalItem}}>
                     <Button
                     variant="contained"
                     color="success"
+                    onClick={handleConfirmAction}
                     >
                         Yes 
                     </Button>
                     <Button
                     variant="contained"
+                    onClick={handleCancelAction}
                     >
                         No / Cancel
                     </Button>
