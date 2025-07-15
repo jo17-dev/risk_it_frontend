@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Trade } from "../helpers/types";
-import { Button, IconButton, Stack } from "@mui/material";
+import { Box, Button, colors, IconButton, Stack, Typography } from "@mui/material";
 import SideBar from "../layouts/SideBar";
 import Header from "../layouts/auth/Header";
 import MainTitle from "../components/MainTitle";
@@ -83,7 +83,16 @@ const TradesHistoryPage = ()=>{
             minWidth:100,
             flex: 1,
             align: 'center',
-            headerAlign: 'center'
+            headerAlign: 'center',
+            renderCell: (params)=>{
+                return (
+                    <Typography 
+                        sx={styles.ammountsTableDataItems} 
+                        textOverflow={"ellipsis"} 
+                        color={parseFloat(params.value) > 0  ? "success" : "error"} > {params.value} 
+                    </Typography>
+                );
+            }
         },
         {
             field: 'entryUpperBorn',
@@ -199,10 +208,17 @@ const TradesHistoryPage = ()=>{
         },
         btn: {
             width: "fit-content"
+        },
+        ammountsTableDataItems: {
+            alignmentBaseline: "central", 
+            padding: '0.8rem',
+            overflow: "ellipsis",
+            whiteSpace: "nowrap",
+
         }
     }
 
-        return (
+    return (
         <Stack direction={"row"}>
             <SideBar />
             <Stack>
