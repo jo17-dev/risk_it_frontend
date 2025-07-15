@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Trade } from "../helpers/types";
-import { Box, Button, colors, IconButton, Stack, Typography } from "@mui/material";
+import { Button, IconButton, Stack, Typography } from "@mui/material";
 import SideBar from "../layouts/SideBar";
 import Header from "../layouts/auth/Header";
 import MainTitle from "../components/MainTitle";

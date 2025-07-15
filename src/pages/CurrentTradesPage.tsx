@@ -60,7 +60,16 @@ const CurrentTradesPage = ()=>{
             minWidth:100,
             flex: 1,
             align: 'center',
-            headerAlign: 'center'
+            headerAlign: 'center',
+            renderCell: (params)=>{
+                return (
+                    <Typography 
+                        sx={styles.ammountsTableDataItems} 
+                        textOverflow={"ellipsis"} 
+                        color={parseFloat(params.value) > 0  ? "success" : "error"} > {params.value} 
+                    </Typography>
+                );
+            }
         },
         {
             field: 'entryUpperBorn',
@@ -125,11 +134,11 @@ const CurrentTradesPage = ()=>{
                 const id = params.id;
 
                 return <>
-                    <Button title="Cancel this ongoing trade" color="warning" sx={{textTransform: "none"}} onClick={ ()=>{
+                    <Button title="Close this position (take off profits/ losses)" color="warning" sx={{textTransform: "none"}} onClick={ ()=>{
                         handleCancelItem(id)
                     } }>
                         <DoDisturbIcon color="warning" />
-                        <Typography paddingLeft={'0.2rem'} >Cancel</Typography>
+                        <Typography paddingLeft={'0.2rem'} >close pos</Typography>
                     </Button>
                 </>
             }
@@ -177,6 +186,13 @@ const CurrentTradesPage = ()=>{
         },
         btn: {
             width: "fit-content"
+        },
+        ammountsTableDataItems: {
+            alignmentBaseline: "central", 
+            padding: '0.8rem',
+            overflow: "ellipsis",
+            whiteSpace: "nowrap",
+
         }
     }
 
