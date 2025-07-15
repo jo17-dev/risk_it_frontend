@@ -10,7 +10,7 @@ import AddIcon from '@mui/icons-material/Add';
 import DeleteSharpIcon from '@mui/icons-material/DeleteSharp';
 import BorderColorOutlinedIcon from '@mui/icons-material/BorderColorOutlined';
 import type { GridRowId } from "@mui/x-data-grid";
-import CustomisableModal from "../components/CustomisableModal";
+import CustomisableModal from "../components/modals/CustomisableModal";
 
 const ProvidersPage = ()=>{
 

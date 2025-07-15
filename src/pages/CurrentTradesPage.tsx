@@ -7,7 +7,7 @@ import MainTitle from "../components/MainTitle";
 import DataTable from "../components/DataTable";
 import DoDisturbIcon from '@mui/icons-material/DoDisturb';
 import type { GridColDef, GridRowId } from "@mui/x-data-grid";
-import CustomisableModal from "../components/CustomisableModal";
+import CustomisableModal from "../components/modals/CustomisableModal";
 
 const CurrentTradesPage = ()=>{
 

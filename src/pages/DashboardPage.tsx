@@ -18,7 +18,7 @@ const DashboardPage = ()=>{
             email: "deou@ouewd.dewde",
             password: "password",
             createdAt: new Date(),
-            updateAt: new Date()
+            updatedAt: new Date()
         };
 
         setUser(actualUser);

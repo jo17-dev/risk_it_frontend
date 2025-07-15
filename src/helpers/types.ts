@@ -38,3 +38,5 @@ export type Trade = {
     createdAt: Date,
     updatedAt: Date,
 }
+
+export type ProviderPlatForm = "telegram" | "instagram" | undefined

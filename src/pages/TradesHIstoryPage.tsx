@@ -6,7 +6,7 @@ import Header from "../layouts/auth/Header";
 import MainTitle from "../components/MainTitle";
 import DataTable from "../components/DataTable";
 import type { GridColDef, GridRowId } from "@mui/x-data-grid";
-import CustomisableModal from "../components/CustomisableModal";
+import CustomisableModal from "../components/modals/CustomisableModal";
 import DeleteSharpIcon from '@mui/icons-material/DeleteSharp';
 import CloseIcon from '@mui/icons-material/Close';
 
