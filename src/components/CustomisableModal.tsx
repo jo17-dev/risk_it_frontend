@@ -56,7 +56,7 @@ const CustomisableModal = (
         >
             <Stack sx={styles.contentWrapper} >
                 <Typography color="warning" variant="h5"  sx={styles.modalItem} > <WarningAmberIcon color="warning" /> Warning ! Irreversible action </Typography>
-                <Typography sx={styles.modalItem} > Do you really want to delete this provider ? You will not be able to recover it ( unless you recreate ) </Typography>
+                <Typography sx={styles.modalItem} > Do you really want to perform this action ? you won't be able to do a step back after </Typography>
                 <Stack direction={"row"} spacing={1} sx={{...styles.btnContainer, ...styles.modalItem}}>
                     <Button
                     variant="contained"
