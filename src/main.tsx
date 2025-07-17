@@ -16,6 +16,7 @@ import TradesHistoryPage from './pages/TradesHIstoryPage'
 import AddProviderPage from './pages/AddProviderPage'
 import ProvidersMarketPage from './pages/ProvidersMarketPage'
 import PricingPage from './pages/PricingPage'
+import ContactUsPage from './pages/ContactUsPage'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -35,6 +36,7 @@ createRoot(document.getElementById('root')!).render(
               <Route path='/dashboard/trades' Component={TradesHistoryPage} />
               <Route path='/dashboard/trades/currents' Component={CurrentTradesPage} />
               <Route path='/dashboard/pricing' Component={PricingPage} />
+              <Route path='/dashboard/contact' Component={ContactUsPage} />
               <Route path='*' Component={Error404Page} />
             </Routes>
           </BrowserRouter>

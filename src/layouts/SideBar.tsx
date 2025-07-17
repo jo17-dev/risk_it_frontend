@@ -167,7 +167,7 @@ const SideBar = ()=>{
                     </SideBarItem>
                 </ListItem>
                 <ListItem disablePadding >
-                    <SideBarItem to={"/dashboard/contact_us"} >
+                    <SideBarItem to={"/dashboard/contact"} >
                         <ListItemIcon>
                             <ContactMailIcon />
                         </ListItemIcon>
