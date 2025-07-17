@@ -14,11 +14,13 @@ export type Signal = {
     type: string;
 }
 
+export type ProviderStatus = "connected" | "disconnected"
+
 export type User = {
     id: string,
     fullName: string,
     email: string,
-    password: string,
+    password?: string,
     createdAt: Date,
     updatedAt: Date,
 }
@@ -26,8 +28,15 @@ export type User = {
 export type Provider = {
     id: string,
     platformName: string,
+    platform: string,
+    owner?:string,
     createdAt: Date,
-    updatedAt: Date
+    updatedAt: Date,
+    status: ProviderStatus,
+    seed?:{
+        subscribersNumber?: number,
+        avgSignalsPerDay?: number
+    }
 }
 
 export type Trade = {

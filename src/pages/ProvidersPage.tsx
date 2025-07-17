@@ -112,7 +112,9 @@ const ProvidersPage = ()=>{
         setProviders([
             {
                 id: ("56").toString(),
-                platformName: "telegram",
+                platformName: "telegram 56",
+                platform: "telegram",
+                status: "disconnected",
                 createdAt: new Date(),
                 updatedAt: new Date()
             },
@@ -130,6 +132,8 @@ const ProvidersPage = ()=>{
                         {
                             id: (i+1).toString(),
                             platformName: (i % 3 == 0) ? "Telegram" : "Instagram",
+                            platform: (i % 3 == 0) ? "Telegram" : "Instagram",
+                            status: "disconnected",
                             createdAt: new Date(),
                             updatedAt: new Date()
                         }

@@ -14,6 +14,7 @@ import SignalsPage from './pages/SignalsPage'
 import CurrentTradesPage from './pages/CurrentTradesPage'
 import TradesHistoryPage from './pages/TradesHIstoryPage'
 import AddProviderPage from './pages/AddProviderPage'
+import ProvidersMarketPage from './pages/ProvidersMarketPage'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -27,6 +28,7 @@ createRoot(document.getElementById('root')!).render(
               <Route path='/dashboard' Component={DashboardPage} />
               <Route path='/dashboard/subscriptions' Component={DashboardPage} />
               <Route path='/dashboard/providers' Component={ProvidersPage} />
+              <Route path='/dashboard/providers/market' Component={ProvidersMarketPage} />
               <Route path='/dashboard/providers/add' Component={AddProviderPage} />
               <Route path='/dashboard/signals' Component={SignalsPage} />
               <Route path='/dashboard/trades/currents' Component={CurrentTradesPage} />
