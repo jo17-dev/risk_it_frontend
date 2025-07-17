@@ -13,13 +13,14 @@ const CurrentTradesPage = ()=>{
 
 
     const onAddProviderSubmit = (
-        {platform, platformName}:
+        {platform, platformName, providerVisibility}:
         {
             platform: ProviderPlatForm,
-            platformName: string
+            platformName: string,
+            providerVisibility: string
         }
     )=>{
-        console.log("form - add provider submited ", platform, platformName);
+        console.log("form - add provider submited ", platform, platformName, providerVisibility);
         setIsModalOpen(true);
     }
 
