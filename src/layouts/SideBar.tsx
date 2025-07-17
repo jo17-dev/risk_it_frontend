@@ -44,14 +44,6 @@ const SideBar = ()=>{
         <Stack spacing={5} sx={styles.mainContainer}>
             <img src={whiteCompleteLogoPath} style={styles.mainLogo} />
             <List>
-                <ListItem title="View your performances here" disablePadding>
-                    <SideBarItem to="/dashboard/insights" >
-                        <ListItemIcon>
-                            <InsightsIcon />
-                        </ListItemIcon>
-                        <ListItemText primary="Insights" />
-                    </SideBarItem>
-                </ListItem>
                 <ListItem disablePadding>
                     <ListItemButton onClick={()=>{setCopyTradesOpen(!copyTradesOpen)}}>
                         <ListItemIcon>
@@ -119,11 +111,11 @@ const SideBar = ()=>{
                         </List>
                 </Collapse>
                 <ListItem disablePadding >
-                    <SideBarItem to="/dashboard/my_plans">
+                    <SideBarItem to="/dashboard/pricing">
                         <ListItemIcon >
                             <RequestQuoteIcon />
                         </ListItemIcon>
-                        <ListItemText primary="My plans" />
+                        <ListItemText primary="Pricing" />
                     </SideBarItem>
                 </ListItem>
                 <ListItem disablePadding onClick={()=>{setSignalOpen(!signalOpen)}}>
