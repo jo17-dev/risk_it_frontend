@@ -49,3 +49,5 @@ export type Trade = {
 }
 
 export type ProviderPlatForm = "telegram" | "instagram" | undefined
+
+export type PrincingPlan = "beta" | "standard" | "vip"

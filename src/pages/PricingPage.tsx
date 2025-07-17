@@ -16,7 +16,9 @@ const PricingPage = ()=>{
                 "test functionalities early",
                 "save 25% on your next plan",
                 "Ask for the feature you want",
-            ]
+            ],
+            isCurrentPlan: true,
+            isPlanAvaliable: true,
         },
         {
             name: "Standard",
@@ -27,7 +29,9 @@ const PricingPage = ()=>{
                 "Free access to admin signals",
                 "Add sell your own provider",
                 "Free access to admin signals",
-            ]
+            ],
+            isCurrentPlan: false,
+            isPlanAvaliable: true,
         },
         {
             name: "VIP",
@@ -38,7 +42,9 @@ const PricingPage = ()=>{
                 "All of the standard package",
                 " get AI signals",
                 "Live help at scheduled time",
-            ]
+            ],
+            isCurrentPlan: false,
+            isPlanAvaliable: false,
         },
     ];
 
@@ -71,6 +77,8 @@ const PricingPage = ()=>{
                              price={value.price} 
                              actionText={value.actionText}
                              advantages={value.advantages}
+                             isCurrentPlan={value.isCurrentPlan}
+                             isPlanAvaliable={value.isPlanAvaliable}
                              key={index}
                             />
                             )
