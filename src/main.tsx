@@ -17,6 +17,8 @@ import AddProviderPage from './pages/AddProviderPage'
 import ProvidersMarketPage from './pages/ProvidersMarketPage'
 import PricingPage from './pages/PricingPage'
 import ContactUsPage from './pages/ContactUsPage'
+import LiveHelpPage from './pages/LiveHelpPage'
+import FAQPage from './pages/FAQPage'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -37,6 +39,8 @@ createRoot(document.getElementById('root')!).render(
               <Route path='/dashboard/trades/currents' Component={CurrentTradesPage} />
               <Route path='/dashboard/pricing' Component={PricingPage} />
               <Route path='/dashboard/contact' Component={ContactUsPage} />
+              <Route path='/dashboard/live_help' Component={LiveHelpPage} />
+              <Route path='/dashboard/faq' Component={FAQPage} />
               <Route path='*' Component={Error404Page} />
             </Routes>
           </BrowserRouter>

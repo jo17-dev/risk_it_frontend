@@ -51,3 +51,14 @@ export type Trade = {
 export type ProviderPlatForm = "telegram" | "instagram" | undefined
 
 export type PrincingPlan = "beta" | "standard" | "vip"
+
+export type ChatMessage = {
+    owner: string,
+    sentAt: Date,
+    content: string
+}
+
+export type FAQItem = {
+    question:string,
+    response: string
+}

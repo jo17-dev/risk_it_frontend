@@ -8,8 +8,8 @@ import OpeningHours from "../components/OpeningHours";
 import EmailIcon from '@mui/icons-material/Email';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
+import TelegramIcon from '@mui/icons-material/Telegram';
 import { contactEmail } from "../helpers/common";
-import XIcon from '@mui/icons-material/X';
 
 const ContactUsPage = ()=>{
     
@@ -54,7 +54,7 @@ const ContactUsPage = ()=>{
                                 <Typography> {"Follow us"} </Typography>
                                 <InstagramIcon color="primary" />
                                 <LinkedInIcon color="primary" />
-                                <XIcon color="primary" />
+                                <TelegramIcon color="primary" />
                             </Stack>
                         </Stack>
                         <Box>
