@@ -51,6 +51,15 @@ export type Trade = {
 export type ProviderPlatForm = "telegram" | "instagram" | undefined
 
 export type PrincingPlan = "beta" | "standard" | "vip"
+export type PricingPlanItem = {
+    name: string;
+    description: string; 
+    price: string; 
+    actionText: string; 
+    advantages: string[]; 
+    isCurrentPlan: boolean; 
+    isPlanAvaliable: boolean; 
+}
 
 export type ChatMessage = {
     owner: string,

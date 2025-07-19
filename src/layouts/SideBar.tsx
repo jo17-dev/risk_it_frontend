@@ -147,7 +147,7 @@ const SideBar = ()=>{
                         <ListItemIcon>
                             <AccountBoxIcon />
                         </ListItemIcon>
-                        <ListItemText primary="My account" />
+                        <ListItemText primary="My Profile" />
                     </SideBarItem>
                 </ListItem>
                 <ListItem disablePadding>

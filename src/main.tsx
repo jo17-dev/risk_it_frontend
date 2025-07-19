@@ -19,6 +19,7 @@ import PricingPage from './pages/PricingPage'
 import ContactUsPage from './pages/ContactUsPage'
 import LiveHelpPage from './pages/LiveHelpPage'
 import FAQPage from './pages/FAQPage'
+import MyAccountPage from './pages/MyAccountPage'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -41,6 +42,7 @@ createRoot(document.getElementById('root')!).render(
               <Route path='/dashboard/contact' Component={ContactUsPage} />
               <Route path='/dashboard/live_help' Component={LiveHelpPage} />
               <Route path='/dashboard/faq' Component={FAQPage} />
+              <Route path='/dashboard/my_account' Component={MyAccountPage} />
               <Route path='*' Component={Error404Page} />
             </Routes>
           </BrowserRouter>
