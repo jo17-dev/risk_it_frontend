@@ -23,6 +23,9 @@ export type User = {
     password?: string,
     createdAt: Date,
     updatedAt: Date,
+    seed?: {
+        currentPlan: ""
+    }
 }
 
 export type Provider = {
@@ -45,7 +48,7 @@ export type Trade = {
     amountTraded:number,
     marge:number | undefined,
     createdAt: Date,
-    updatedAt: Date,
+    updatedAt: Date
 }
 
 export type ProviderPlatForm = "telegram" | "instagram" | undefined
