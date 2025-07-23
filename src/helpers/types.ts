@@ -78,14 +78,16 @@ export type FAQItem = {
 
 export type TraderAgentPlatform = "kucoin" | "binance" | "lbank"
 
+export type TraderAgentStatus = "connected" | "disconnected"
 export type TraderAgent = {
     id: string,
     platform: TraderAgentPlatform , // kucoin ? binance ? etc..
     name: string, // custom name given to this agent
     createdAt: Date,
     updatedAt: Date,
+    status: TraderAgentStatus,
     seed?: {
-        signalTradedNber: number,
-        connectedProvidersNber:number
+        signalTradedNber?: number,
+        connectedProvidersNber?:number
     }
 }
