@@ -8,7 +8,7 @@ import { useState } from "react";
 interface CustomTableRowProps extends TableRowProps {
     titleCellContent: string,
     dataCellContent: string | number,
-    cellStyle: any,
+    cellStyle?: any,
     onSaveDatas: ()=>void
 }
 
@@ -37,7 +37,7 @@ const CustomEditableTableRow : React.FC<CustomTableRowProps> = ({
     const handleActivateEditMode = ()=>{
         console.log("trying to edit");
         setIsEditMode(true);
-        setTmpDatas(dataCellContent);
+        setTmpDatas("");
     }
 
     return (
@@ -45,7 +45,7 @@ const CustomEditableTableRow : React.FC<CustomTableRowProps> = ({
             {...props}
         >
             <TableCell sx={cellStyle}> {titleCellContent} </TableCell>
-            <TableCell sx={cellStyle} >
+            <TableCell width={'45%'} sx={cellStyle} >
                 {
                     isEditMode ? 
                     <TextField 

@@ -134,8 +134,7 @@ const MyAccountPage = ()=>{
                                         <TableCell sx={styles.tableCell} ></TableCell>
                                     </TableRow>
                                     <TableRow>
-                                        <TableCell sx={styles.tableCell} > <Button variant="contained" onClick={handlechangePassword} sx={{textTransform: 'none'}} > Change my password </Button> </TableCell>
-                                        <TableCell sx={styles.tableCell} ></TableCell>
+                                        <TableCell colSpan={2} sx={styles.tableCell} > <Button variant="contained" onClick={handlechangePassword} sx={{textTransform: 'none'}} > Change my password </Button> </TableCell>
                                         <TableCell sx={styles.tableCell} ></TableCell>
                                     </TableRow>
                                 </TableBody>

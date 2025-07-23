@@ -134,7 +134,7 @@ const TradingAgentsPage = ()=>{
                     <Stack direction={'row'} spacing={2} justifyContent={'center'}>
 
                 
-                        <Link to={'/dashboard/trading_agents/update'}>
+                        <Link to={'/dashboard/trading_agents/view'}>
                             <IconButton title="Edit this trading agent" onClick={ ()=>{
                                 handleAddSubscription(id)
                             } }>
