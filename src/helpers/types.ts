@@ -1,3 +1,93 @@
 // this the file for all customised types
 
 export type NestedTable<T> = { [key: string]: { [key:string] : T } };
+
+
+export type Signal = {
+    id: string,
+    pair: string;
+    tp: number[];
+    sl: number;
+    entryUpperBorn: number;
+    entryLowerBorn: number;
+    createdAt: Date;
+    type: string;
+}
+
+export type ProviderStatus = "connected" | "disconnected"
+
+export type User = {
+    id: string,
+    fullName: string,
+    email: string,
+    password?: string,
+    createdAt: Date,
+    updatedAt: Date,
+    seed?: {
+        currentPlan: ""
+    }
+}
+
+export type Provider = {
+    id: string,
+    platformName: string,
+    platform: string,
+    owner?:string,
+    createdAt: Date,
+    updatedAt: Date,
+    status: ProviderStatus,
+    seed?:{
+        subscribersNumber?: number,
+        avgSignalsPerDay?: number
+    }
+}
+
+export type Trade = {
+    id: string,
+    signal: Signal,
+    amountTraded:number,
+    marge:number | undefined,
+    createdAt: Date,
+    updatedAt: Date
+}
+
+export type ProviderPlatForm = "telegram" | "instagram" | undefined
+
+export type PrincingPlan = "beta" | "standard" | "vip"
+export type PricingPlanItem = {
+    name: string;
+    description: string; 
+    price: string; 
+    actionText: string; 
+    advantages: string[]; 
+    isCurrentPlan: boolean; 
+    isPlanAvaliable: boolean; 
+}
+
+export type ChatMessage = {
+    owner: string,
+    sentAt: Date,
+    content: string
+}
+
+export type FAQItem = {
+    question:string,
+    response: string
+}
+
+
+export type TraderAgentPlatform = "kucoin" | "binance" | "lbank"
+
+export type TraderAgentStatus = "connected" | "disconnected"
+export type TraderAgent = {
+    id: string,
+    platform: TraderAgentPlatform , // kucoin ? binance ? etc..
+    name: string, // custom name given to this agent
+    createdAt: Date,
+    updatedAt: Date,
+    status: TraderAgentStatus,
+    seed?: {
+        signalTradedNber?: number,
+        connectedProvidersNber?:number
+    }
+}
