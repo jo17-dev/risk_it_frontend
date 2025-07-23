@@ -3,6 +3,7 @@ import {whiteCompleteLogoPath } from "../helpers/common";
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import InsightsIcon from '@mui/icons-material/Insights';
+import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
 import CopyAllIcon from '@mui/icons-material/CopyAll';
 import CurrencyExchangeIcon from '@mui/icons-material/CurrencyExchange';
 import CandlestickChartIcon from '@mui/icons-material/CandlestickChart';
@@ -26,6 +27,7 @@ const SideBar = ()=>{
     const [signalOpen, setSignalOpen] = useState(false);
     const [copyTradesOpen, setCopyTradesOpen] = useState(false);
     const [providersOpen, setProvidersOpen] = useState(false);
+    const [isTradersAgentOpen, setIsTradersAgentOpen] = useState(false);
 
     const styles = {
         mainContainer: {
@@ -110,14 +112,35 @@ const SideBar = ()=>{
                             </ListItem>
                         </List>
                 </Collapse>
-                <ListItem disablePadding >
-                    <SideBarItem to="/dashboard/pricing">
-                        <ListItemIcon >
-                            <RequestQuoteIcon />
+                <ListItem disablePadding>
+                    <ListItemButton onClick={()=>{setIsTradersAgentOpen(!isTradersAgentOpen)}}>
+                        <ListItemIcon>
+                            <AccountBalanceWalletIcon />
                         </ListItemIcon>
-                        <ListItemText primary="Pricing" />
-                    </SideBarItem>
+                        <ListItemText primary="Trading agents" />
+                        {isTradersAgentOpen ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+                    </ListItemButton>
                 </ListItem>
+                <Collapse in={isTradersAgentOpen} unmountOnExit>
+                        <List sx={{paddingLeft: "1.4rem"}} component="div" disablePadding>
+                            <ListItem title="View a list of your traders agents here" disablePadding>
+                                <SideBarItem to="/dashboard/trading_agents">
+                                    <ListItemIcon>
+                                        <PendingActionsIcon color="info" />
+                                    </ListItemIcon>
+                                    <ListItemText primary="list trading agents" />
+                                </SideBarItem>
+                            </ListItem>
+                            <ListItem disablePadding title="Add a trading agent here">
+                                <SideBarItem to="/dashboard/trading_agents/add">
+                                    <ListItemIcon>
+                                        <AddIcon color="info" />
+                                    </ListItemIcon>
+                                    <ListItemText  primary="Add" />
+                                </SideBarItem>
+                            </ListItem>
+                        </List>
+                </Collapse>
                 <ListItem disablePadding onClick={()=>{setSignalOpen(!signalOpen)}}>
                     <ListItemButton>
                         <ListItemIcon>
@@ -142,6 +165,14 @@ const SideBar = ()=>{
             </List>
             <Divider />
             <List>
+                <ListItem disablePadding >
+                    <SideBarItem to="/dashboard/pricing">
+                        <ListItemIcon >
+                            <RequestQuoteIcon />
+                        </ListItemIcon>
+                        <ListItemText primary="Pricing" />
+                    </SideBarItem>
+                </ListItem>
                 <ListItem disablePadding>
                     <SideBarItem to={"/dashboard/my_account"} >
                         <ListItemIcon>

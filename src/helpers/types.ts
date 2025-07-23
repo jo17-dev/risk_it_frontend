@@ -74,3 +74,18 @@ export type FAQItem = {
     question:string,
     response: string
 }
+
+
+export type TraderAgentPlatform = "kucoin" | "binance" | "lbank"
+
+export type TraderAgent = {
+    id: string,
+    platform: TraderAgentPlatform , // kucoin ? binance ? etc..
+    name: string, // custom name given to this agent
+    createdAt: Date,
+    updatedAt: Date,
+    seed?: {
+        signalTradedNber: number,
+        connectedProvidersNber:number
+    }
+}

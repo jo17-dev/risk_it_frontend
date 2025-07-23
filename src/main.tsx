@@ -20,6 +20,7 @@ import ContactUsPage from './pages/ContactUsPage'
 import LiveHelpPage from './pages/LiveHelpPage'
 import FAQPage from './pages/FAQPage'
 import MyAccountPage from './pages/MyAccountPage'
+import AddTradingAgentPage from './pages/AddTradingAgentPage'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -38,6 +39,7 @@ createRoot(document.getElementById('root')!).render(
               <Route path='/dashboard/signals' Component={SignalsPage} />
               <Route path='/dashboard/trades' Component={TradesHistoryPage} />
               <Route path='/dashboard/trades/currents' Component={CurrentTradesPage} />
+              <Route path='/dashboard/trading_agents/add' Component={AddTradingAgentPage} />
               <Route path='/dashboard/pricing' Component={PricingPage} />
               <Route path='/dashboard/contact' Component={ContactUsPage} />
               <Route path='/dashboard/live_help' Component={LiveHelpPage} />
