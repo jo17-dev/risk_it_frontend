@@ -19,8 +19,6 @@ const TradingAgentsPage = ()=>{
 
     const [modalDatas, setModalsData] = useState<string | number | any>(undefined); // datas that will be passed to confirm / cancel hanlder function in modal
 
-    const [modalAction, setModalAction] = useState<"subscribe" | "unsubscribe">("subscribe");
-
 
     const [modalOpened, setModalOpened] = useState<boolean>(false); // modal opening state
 
@@ -36,14 +34,12 @@ const TradingAgentsPage = ()=>{
     const handleDeleteTradingAgent = (id: GridRowId )=>{ // delete btn handler (in the page)
         console.log("trying to delete item from subs: ", id);
         setModalsData(id.toString());
-        setModalAction("unsubscribe");
         setModalOpened(true);
     }
 
     const handleAddSubscription = (id: GridRowId)=>{ // edit but handleer (in the page)
         console.log("trying to subs to item wanted here ", id)
         setModalsData(id.toString());
-        setModalAction("subscribe");
         setModalOpened(true);
     }
 
