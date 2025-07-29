@@ -2,6 +2,9 @@ import { TextField, Button, Stack, FormControl, OutlinedInput, InputAdornment, I
 import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
 import { useState, type FormEvent } from "react";
+import axios, { type AxiosResponse } from "axios";
+import { baseBackendUrl } from "../../helpers/common";
+import { useNavigate, type NavigateFunction } from "react-router-dom";
 
 const SignUpForm = ()=>{
     const [fullname, setFullname] = useState("");
@@ -10,6 +13,10 @@ const SignUpForm = ()=>{
     const [confirmPassword, setConfirmPassword] = useState("");
     const [showPasswords, setshowPasswords] = useState(false);
     const [showCOnfirmationPasswords, setshowConfirmationPasswords] = useState(false);
+
+    const navigate:NavigateFunction = useNavigate();
+
+    const [isLoading, setIsLoading] = useState<boolean>(false);
 
 
     type FormError = {fullname: string|null, email: string|null, password: string|null, confirmPassword:string|null};
@@ -40,7 +47,7 @@ const SignUpForm = ()=>{
             return true;
         }
 
-        if(!(password.match(/[a-z][A-Z][0-9]/) && password.length >= 8)){
+        if(!(password.match(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{8,}$/) && password.length >= 8)){
             setError({
                 ...errors, 
                 password: "The password should be consistent: 8+ letters, one lowercased, one uppercase and a number"
@@ -56,6 +63,24 @@ const SignUpForm = ()=>{
             return;
         }else{
             console.log("submited");
+
+            setIsLoading(true);
+
+            axios.post(baseBackendUrl+"/sign-up", {
+                email: email,
+                password: password,
+                fullname: fullname
+            })
+            .then((value: AxiosResponse)=>{
+                console.log(value);
+                navigate('/dashboard/my_account');
+            })
+            .catch((reason:any)=>{
+                console.log(reason);
+            })
+            .finally(()=>{
+                setIsLoading(false);
+            })
         }
     }
 
@@ -118,7 +143,7 @@ const SignUpForm = ()=>{
                     ></OutlinedInput>
                     <FormHelperText> {errors.confirmPassword} </FormHelperText>
                 </FormControl>
-                <Button type="submit" variant="contained" >Send</Button>
+                <Button loading={isLoading} type="submit" variant="contained" >Send</Button>
             </Stack>
         </form>
     )
