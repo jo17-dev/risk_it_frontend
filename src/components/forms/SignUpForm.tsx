@@ -1,10 +1,13 @@
-import { TextField, Button, Stack, FormControl, OutlinedInput, InputAdornment, IconButton, FormHelperText } from "@mui/material";
+import { TextField, Button, Stack, FormControl, OutlinedInput, InputAdornment, IconButton, FormHelperText, Typography } from "@mui/material";
 import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
-import { useState, type FormEvent } from "react";
-import axios, { type AxiosResponse } from "axios";
-import { baseBackendUrl } from "../../helpers/common";
-import { useNavigate, type NavigateFunction } from "react-router-dom";
+import {useState, type FormEvent } from "react";
+import axios, { AxiosError, type AxiosResponse } from "axios";
+import { baseBackendUrl, endpointSignUp, enpointSendOtp } from "../../helpers/common";
+import type { CustomResponse } from "../../helpers/types";
+import { StatusCode } from "../../helpers/StatusCode";
+import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
+import VerifyEmailForm from "./VerifyEmailForm";
 
 const SignUpForm = ()=>{
     const [fullname, setFullname] = useState("");
@@ -14,9 +17,10 @@ const SignUpForm = ()=>{
     const [showPasswords, setshowPasswords] = useState(false);
     const [showCOnfirmationPasswords, setshowConfirmationPasswords] = useState(false);
 
-    const navigate:NavigateFunction = useNavigate();
+    const [httpErrors, setHttpErrors] = useState<string[] | undefined>(undefined) // errors comming from fetching backend. they are managed separatly form native errors
 
     const [isLoading, setIsLoading] = useState<boolean>(false);
+    const [isCodeVerificationModalOpened, setIsCodeVerificationModalOpened] = useState<boolean>(false);
 
 
     type FormError = {fullname: string|null, email: string|null, password: string|null, confirmPassword:string|null};
@@ -58,6 +62,7 @@ const SignUpForm = ()=>{
 
     const handleSubmit = (e: FormEvent)=>{
         e.preventDefault();
+        setHttpErrors(undefined);
         if(thereIsAnError()){
             console.log("error");
             return;
@@ -66,17 +71,29 @@ const SignUpForm = ()=>{
 
             setIsLoading(true);
 
-            axios.post(baseBackendUrl+"/sign-up", {
+            axios.post(baseBackendUrl+ endpointSignUp , {
                 email: email,
                 password: password,
                 fullname: fullname
             })
-            .then((value: AxiosResponse)=>{
+            .then((value: AxiosResponse<CustomResponse>)=>{
                 console.log(value);
-                navigate('/dashboard/my_account');
+                setIsCodeVerificationModalOpened(true);
             })
-            .catch((reason:any)=>{
-                console.log(reason);
+            .catch((reason:AxiosError<CustomResponse>)=>{
+                console.error(reason.response?.data);
+
+                const errorCodes: CustomResponse | undefined = reason.response?.data;
+
+                if(errorCodes != undefined){
+                    setHttpErrors(
+                        errorCodes.code.map((value)=>{
+                            return StatusCode[value]
+                        })
+                    );
+                }
+                
+
             })
             .finally(()=>{
                 setIsLoading(false);
@@ -89,6 +106,14 @@ const SignUpForm = ()=>{
         setter(newValue);
     }
 
+    const handleEmailVerifcationSubmit = ()=>{
+        console.log("submitint email verification");
+
+        return axios.post(baseBackendUrl+ enpointSendOtp, {
+            email: email
+        })
+    }
+
 
     const styles = {
         formContainer: {
@@ -96,13 +121,28 @@ const SignUpForm = ()=>{
             maxWidth: "300px",
             marginInline: "auto",
             marginTop: "4rem"
-        }
+        },
     }
 
 
     return (
+        <>
         <form method="post" style={styles.formContainer} onSubmit={handleSubmit}>
             <Stack spacing={2}>
+                {
+                    httpErrors &&
+                    <Stack border={"1px solid error"} alignItems={'flex-start'} >
+                        {httpErrors.map((value)=>{
+                            return <Stack padding={0} margin={0} direction={'row'} alignItems={'center'}>
+                                    <Typography color="error" >
+                                        <IconButton color="error" >
+                                            <ErrorOutlineIcon />
+                                            </IconButton>  {value} 
+                                    </Typography>
+                                </Stack>
+                        })}
+                    </Stack>
+                }
                 <TextField type="text" required={true} value={fullname} onChange={(e)=>handleValueChange(e.target.value, setFullname)} placeholder="Enter your full name" />
                 <TextField type="email" required={true} value={email} onChange={(e)=>handleValueChange(e.target.value, setEmail)} placeholder="Enter your email" />
                 <FormControl error={errors.password  != null}>
@@ -146,6 +186,13 @@ const SignUpForm = ()=>{
                 <Button loading={isLoading} type="submit" variant="contained" >Send</Button>
             </Stack>
         </form>
+        <VerifyEmailForm
+         onActionCanceled={()=>{}}
+         onSubmit={handleEmailVerifcationSubmit}
+         open={isCodeVerificationModalOpened}
+         setOpen={setIsCodeVerificationModalOpened}
+        />
+        </>
     )
 }
 

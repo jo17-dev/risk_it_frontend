@@ -91,3 +91,5 @@ export type TraderAgent = {
         connectedProvidersNber?:number
     }
 }
+
+export type CustomResponse = {code: string[], datas: any}

@@ -6,6 +6,9 @@ export const contactEmail = "risk_it_project@gmail.com"
 
 export const baseBackendUrl = "http://localhost:4500"
 
+export const enpointSendOtp = "/verify-email/generate";
+export const endpointSignUp= "/sign-up";
+
 
 // tuto paths
 export const video_tutoHowToCreateKucoinApi ="/videos/tuto-how-to-create-a-kucoin-api-for-risk-it-project.webm";
