@@ -1,7 +1,7 @@
 import { Button, FormControl, IconButton, InputAdornment, OutlinedInput, Stack, TextField, Typography } from "@mui/material";
 import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
-import {useState, type FormEvent } from "react";
+import {useContext, useState, type FormEvent } from "react";
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
 import axios, { AxiosError, type AxiosResponse } from "axios";
 import { baseBackendUrl, endpointLogin } from "../../helpers/common";
@@ -9,6 +9,7 @@ import type { CustomResponse } from "../../helpers/types";
 import { StatusCode } from "../../helpers/StatusCode";
 import { useNavigate, type NavigateFunction } from "react-router-dom";
 import { sanitizeInput } from "../../helpers/formDatasSanitizer";
+import { UserAuthContext } from "../../contexts/UserAuthContext";
 
 const LogginForm = ()=>{
 
@@ -16,6 +17,8 @@ const LogginForm = ()=>{
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [showPasswords, setshowPasswords] = useState(false);
+
+    const {user, setUser} = useContext(UserAuthContext);
 
     // errors comming from fetching backend. they are managed separatly form native errors
     const [httpErrors, setHttpErrors] = useState<string[] | undefined>(undefined);
@@ -38,7 +41,15 @@ const LogginForm = ()=>{
         })
         .then((value: AxiosResponse<CustomResponse>)=>{
             console.log(value);
+            const user = value.data.datas.user;
             setHttpErrors(undefined);
+            setUser({
+                id: user.id,
+                fullName: user.fullname,
+                email: user.email,
+                createdAt: new Date(user.createdAt),
+                updatedAt: new Date(user.updatedAt)
+            })
             navigate("/dashboard");
         })
         .catch((reason: AxiosError<CustomResponse>)=>{

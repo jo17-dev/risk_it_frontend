@@ -6,11 +6,13 @@ import { grey } from "@mui/material/colors";
 import { UserAuthContext } from "../contexts/UserAuthContext";
 import { useContext, useEffect, useState } from "react";
 import ModeEditRoundedIcon from '@mui/icons-material/ModeEditRounded';
-import { Link } from "react-router-dom";
+import { Link, useNavigate, type NavigateFunction } from "react-router-dom";
 import { pricingPlans } from "../mocks/pricing.mock";
 import CustomisableModal from "../components/modals/CustomisableModal";
 import Snackbar from '@mui/material/Snackbar';
 import CustomEditableTableRow from "../components/CustomEditableTableRow";
+import { getCookie } from "../helpers/cookieManagement";
+import authCheck from "../helpers/authCheck";
 
 const MyAccountPage = ()=>{
 
@@ -18,6 +20,8 @@ const MyAccountPage = ()=>{
     const {user, setUser} = useContext(UserAuthContext);
     const [modalOpen, setModalOpen] = useState<boolean>(false);
     const [isToastOpened, setIsToastOpen] = useState<boolean>(false);
+
+    const navigate:NavigateFunction = useNavigate();
     const [insights, setInsights] = useState({
         percentageAmmountPerTrade: 10,
         activeProvidersNber: 2,
@@ -62,14 +66,9 @@ const MyAccountPage = ()=>{
     }
 
     useEffect(()=>{
-        const date = new Date();
-        setUser({
-            id: '45',
-            fullName: "Joel bertrand Tsafack",
-            email: "joeltsafack1@gmail.com",
-            createdAt: date,
-            updatedAt: date
-        })
+        const user = authCheck();
+        user ? setUser(user) : navigate("/log-in");
+        
     }, [])
     
     const styles = {
@@ -203,6 +202,7 @@ const MyAccountPage = ()=>{
                 </Stack>
             </Stack>
         </Stack>
+        <Typography> Ok ok </Typography>
         <CustomisableModal 
          open={modalOpen} 
          datas={null}

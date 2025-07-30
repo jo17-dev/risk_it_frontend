@@ -9,6 +9,7 @@ export const baseBackendUrl = "http://localhost:4500"
 export const enpointSendOtp = "/verify-email/generate";
 export const endpointSignUp = "/sign-up";
 export const endpointLogin = "/login";
+export const endpointVerifyOTPCode = "/verify-email/check-status";
 
 
 // tuto paths

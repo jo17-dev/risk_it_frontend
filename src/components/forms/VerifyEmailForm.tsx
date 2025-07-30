@@ -1,12 +1,13 @@
-import { Box, Button, FormControl, FormLabel, IconButton, Modal, Stack, TextField, Typography } from "@mui/material";
+import { Alert, Box, Button, FormControl, FormLabel, IconButton, Modal, Snackbar, Stack, TextField, Typography } from "@mui/material";
 import SendIcon from '@mui/icons-material/Send';
 import ClearIcon from '@mui/icons-material/Clear';
-import { useState, type FormEvent } from "react";
-import { AxiosError, type AxiosResponse } from "axios";
+import { useEffect, useState, type FormEvent } from "react";
+import axios, { AxiosError, type AxiosResponse } from "axios";
 import type { CustomResponse } from "../../helpers/types";
 import { StatusCode } from "../../helpers/StatusCode";
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
 import { useNavigate, type NavigateFunction } from "react-router-dom";
+import { baseBackendUrl, endpointVerifyOTPCode } from "../../helpers/common";
 
 // custom modal who do wether action you want by passing functions and datas to be used by those functions.
 const VerifyEmailForm = (
@@ -15,7 +16,7 @@ const VerifyEmailForm = (
         open: boolean, // the current openState
         datas?: any, // the datas that will be used into the choice handlers
         setOpen: React.Dispatch<React.SetStateAction<boolean>>,
-        onSubmit: (params:any)=>Promise<AxiosResponse<any, any>>, // confirm handler
+        onSubmit: ()=>Promise<AxiosResponse<CustomResponse>>, // confirm handler
         onActionCanceled: (params:any)=>void // cancel handler
     }
 )=>{
@@ -24,23 +25,54 @@ const VerifyEmailForm = (
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [formTitle, setFormtitle] = useState<string>("We have send you a verification email.");
     const [httpErrors, setHttpErrors] = useState<string[] | undefined>(undefined);
+    const [isToastOpened, setIsToastOpened] = useState<boolean>(false);
+
+
 
     const navigate: NavigateFunction = useNavigate();
 
     const handleValueChange = (value:any, setter: React.SetStateAction<any>)=>{
         setter(value);
     }
+    const handleToastClose = ()=>{
+        setIsToastOpened(false);
+    }
 
-
+    // request to send a new OTP to the client's email
     const sendOtpEmail = ()=>{
 
         setIsLoading(true);
         setHttpErrors(undefined);
 
-        onSubmit({
+        onSubmit()
+        .then(()=>{
+            console.log("email sent")
+        }).catch((reason: AxiosError<CustomResponse>)=>{
+            console.log(reason.response?.data);
+            setHttpErrors(
+                reason.response?.data.code.map((value)=>StatusCode[value])
+            )
+        })
+        .finally(()=>{
+            setIsLoading(false);
+        })
+    }
+
+    // send auth digits number received to activate the account
+    const handleSubmit = (e: FormEvent<HTMLFormElement>)=>{
+        setIsLoading(true);
+        e.preventDefault();
+        console.log("confirmed");
+
+        axios.post(baseBackendUrl + endpointVerifyOTPCode, {
             authDigits: authDigits
-        }).then(()=>{
-            navigate('/dashboard/my_account');
+        })
+        .then(()=>{
+            setIsToastOpened(true);
+            setTimeout(()=>{
+                handleToastClose();
+                navigate('/dashboard/my_account');
+            }, 4000)
         }).catch((reason: AxiosError<CustomResponse>)=>{
             setHttpErrors(
                 reason.response?.data.code.map((value)=>{
@@ -51,13 +83,6 @@ const VerifyEmailForm = (
         .finally(()=>{
             setIsLoading(false);
         })
-    }
-
-    const handleSubmit = (e: FormEvent<HTMLFormElement>)=>{
-        e.preventDefault();
-        console.log("confirmed");
-
-        sendOtpEmail();
     }
 
     const handleCancelAction = ()=>{
@@ -71,6 +96,12 @@ const VerifyEmailForm = (
         sendOtpEmail();
         setFormtitle("We should have sent another email...");
     }
+
+    useEffect(()=>{
+        if(open == true){
+            sendOtpEmail();
+        }
+    }, [open]);
 
 
     
@@ -102,6 +133,7 @@ const VerifyEmailForm = (
     }
 
     return (
+        <>
         <Modal
             open={open}
             onClose={()=>{handleCancelAction}}
@@ -112,8 +144,8 @@ const VerifyEmailForm = (
                 {
                     httpErrors &&
                     <Stack border={"1px solid error"} alignItems={'flex-start'} >
-                        {httpErrors.map((value)=>{
-                            return <Stack padding={0} margin={0} direction={'row'} alignItems={'center'}>
+                        {httpErrors.map((value, index)=>{
+                            return <Stack key={index} padding={0} margin={0} direction={'row'} alignItems={'center'}>
                                     <Typography color="error" >
                                         <IconButton color="error" >
                                             <ErrorOutlineIcon />
@@ -145,8 +177,29 @@ const VerifyEmailForm = (
                     </Stack>
                 </form>
             </Box>
-
+            
         </Modal>
+        <Snackbar 
+        sx={{marginTop: '4rem'}}
+            open={isToastOpened}
+            autoHideDuration={5000}
+            color="success"
+            anchorOrigin={{vertical: 'top', horizontal: 'right'}}
+            onClose={handleToastClose}
+        >
+            <Alert
+                onClose={handleToastClose}
+                severity="success"
+                variant="filled"
+                sx={{ width: '100%' }}
+            >
+                <Typography>
+                    An email has been sent to your 
+                    email Address for instructions to update password
+                </Typography>
+            </Alert>
+        </Snackbar>
+        </>
     )
 }
 
