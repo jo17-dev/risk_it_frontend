@@ -1,7 +1,14 @@
-import { Button, FormControl, IconButton, InputAdornment, OutlinedInput, Stack, TextField } from "@mui/material";
+import { Button, FormControl, IconButton, InputAdornment, OutlinedInput, Stack, TextField, Typography } from "@mui/material";
 import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
-import { useState, type FormEvent } from "react";
+import {useState, type FormEvent } from "react";
+import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
+import axios, { AxiosError, type AxiosResponse } from "axios";
+import { baseBackendUrl, endpointLogin } from "../../helpers/common";
+import type { CustomResponse } from "../../helpers/types";
+import { StatusCode } from "../../helpers/StatusCode";
+import { useNavigate, type NavigateFunction } from "react-router-dom";
+import { sanitizeInput } from "../../helpers/formDatasSanitizer";
 
 const LogginForm = ()=>{
 
@@ -10,6 +17,11 @@ const LogginForm = ()=>{
     const [password, setPassword] = useState("");
     const [showPasswords, setshowPasswords] = useState(false);
 
+    // errors comming from fetching backend. they are managed separatly form native errors
+    const [httpErrors, setHttpErrors] = useState<string[] | undefined>(undefined);
+    const [isLoading, setIsLoading] = useState<boolean>(false);
+
+    const navigate: NavigateFunction = useNavigate();
 
     const handleValueChange = (newValue:string, setter:React.Dispatch<React.SetStateAction<string>>)=>{
         setter(newValue);
@@ -19,6 +31,29 @@ const LogginForm = ()=>{
     const handleSubmit = (e: FormEvent)=>{
         e.preventDefault();
         console.log("submission of the form");
+        setIsLoading(true);
+        axios.post(baseBackendUrl + endpointLogin, {
+            email: sanitizeInput(email),
+            password: sanitizeInput(password)
+        })
+        .then((value: AxiosResponse<CustomResponse>)=>{
+            console.log(value);
+            setHttpErrors(undefined);
+            navigate("/dashboard");
+        })
+        .catch((reason: AxiosError<CustomResponse>)=>{
+            const errorCodes: CustomResponse | undefined = reason.response?.data;
+            if(errorCodes != undefined){
+                setHttpErrors(
+                    errorCodes.code.map((value)=>{
+                        return StatusCode[value]
+                    })
+                );
+            }
+        })
+        .finally(()=>{
+            setIsLoading(false);
+        })
     }
 
 
@@ -33,6 +68,20 @@ const LogginForm = ()=>{
 
     return(
         <form method="post" style={styles.formContainer} onSubmit={handleSubmit}>
+            {
+                httpErrors &&
+                <Stack border={"1px solid error"} alignItems={'flex-start'} >
+                    {httpErrors.map((value, index)=>{
+                        return <Stack key={index} padding={0} margin={0} direction={'row'} alignItems={'center'}>
+                                <Typography color="error" >
+                                    <IconButton color="error" >
+                                        <ErrorOutlineIcon />
+                                        </IconButton>  {value} 
+                                </Typography>
+                            </Stack>
+                    })}
+                </Stack>
+            }
             <Stack spacing={2}>
                 <TextField type="email" value={email} onChange={(e)=>handleValueChange(e.target.value, setEmail)} placeholder="Enter your email" />
                 <FormControl>
@@ -52,7 +101,7 @@ const LogginForm = ()=>{
                     }
                     ></OutlinedInput>
                 </FormControl>
-                <Button type="submit" variant="contained" >Authenticate</Button>
+                <Button loading={isLoading} type="submit" variant="contained" >Authenticate</Button>
             </Stack>
         </form>
     );

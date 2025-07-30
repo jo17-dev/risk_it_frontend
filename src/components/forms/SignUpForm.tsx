@@ -8,6 +8,7 @@ import type { CustomResponse } from "../../helpers/types";
 import { StatusCode } from "../../helpers/StatusCode";
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
 import VerifyEmailForm from "./VerifyEmailForm";
+import { sanitizeInput } from "../../helpers/formDatasSanitizer";
 
 const SignUpForm = ()=>{
     const [fullname, setFullname] = useState("");
@@ -40,6 +41,16 @@ const SignUpForm = ()=>{
         // here we will check error at each
 
         initializeErrorsDatas();
+
+        let result = false;
+
+        if(fullname.length < 2){
+            setError({
+                ...errors,
+                fullname: "Your name should have at least 2 characters"
+            });
+            result = true;
+        }
         
 
         if(password != confirmPassword){
@@ -58,6 +69,8 @@ const SignUpForm = ()=>{
             });
             return true;
         }
+
+        return result;
     }
 
     const handleSubmit = (e: FormEvent)=>{
@@ -72,9 +85,9 @@ const SignUpForm = ()=>{
             setIsLoading(true);
 
             axios.post(baseBackendUrl+ endpointSignUp , {
-                email: email,
-                password: password,
-                fullname: fullname
+                email: sanitizeInput(email),
+                password: sanitizeInput(password),
+                fullname: sanitizeInput(fullname)
             })
             .then((value: AxiosResponse<CustomResponse>)=>{
                 console.log(value);
@@ -110,7 +123,7 @@ const SignUpForm = ()=>{
         console.log("submitint email verification");
 
         return axios.post(baseBackendUrl+ enpointSendOtp, {
-            email: email
+            email: sanitizeInput(email)
         })
     }
 
@@ -132,8 +145,8 @@ const SignUpForm = ()=>{
                 {
                     httpErrors &&
                     <Stack border={"1px solid error"} alignItems={'flex-start'} >
-                        {httpErrors.map((value)=>{
-                            return <Stack padding={0} margin={0} direction={'row'} alignItems={'center'}>
+                        {httpErrors.map((value, index)=>{
+                            return <Stack key={index} padding={0} margin={0} direction={'row'} alignItems={'center'}>
                                     <Typography color="error" >
                                         <IconButton color="error" >
                                             <ErrorOutlineIcon />

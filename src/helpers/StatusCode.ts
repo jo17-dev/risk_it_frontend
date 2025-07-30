@@ -11,4 +11,7 @@ export const StatusCode: {[key: string] : string} = {
     "10006": "The password is not valid",
     "10007": "The email has been sent",
     "10008": "There was not sent",
+    "10009": "The full name is not long enough",
+    "10010": "The corresponding account was not found",
+    "10011": "The password is wrong"
 }
