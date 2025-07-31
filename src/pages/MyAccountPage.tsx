@@ -11,7 +11,6 @@ import { pricingPlans } from "../mocks/pricing.mock";
 import CustomisableModal from "../components/modals/CustomisableModal";
 import Snackbar from '@mui/material/Snackbar';
 import CustomEditableTableRow from "../components/CustomEditableTableRow";
-import { getCookie } from "../helpers/cookieManagement";
 import authCheck from "../helpers/authCheck";
 
 const MyAccountPage = ()=>{
@@ -53,8 +52,16 @@ const MyAccountPage = ()=>{
         console.log("changing password");
     }
 
-    const changeFullName=()=>{
+    const changeFullName=(newData:string)=>{
         console.log("changin username");
+        console.log("new data::: ", newData);
+
+        if(user){
+            setUser({
+                ...user,
+                fullName: newData
+            });
+        }
     }
 
     const changeEmail=()=>{

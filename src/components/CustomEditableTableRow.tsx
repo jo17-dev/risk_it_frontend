@@ -9,7 +9,7 @@ interface CustomTableRowProps extends TableRowProps {
     titleCellContent: string,
     dataCellContent: string | number,
     cellStyle?: any,
-    onSaveDatas: ()=>void
+    onSaveDatas: (data?:any)=>void
 }
 
 const CustomEditableTableRow : React.FC<CustomTableRowProps> = ({
@@ -24,7 +24,7 @@ const CustomEditableTableRow : React.FC<CustomTableRowProps> = ({
     const [tmpDatas, setTmpDatas] = useState< typeof dataCellContent > ("");
 
     const handleSaveDatas = ()=>{
-        onSaveDatas();
+        onSaveDatas(tmpDatas);
         setIsEditMode(false);
     }
 

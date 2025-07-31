@@ -18,7 +18,7 @@ const LogginForm = ()=>{
     const [password, setPassword] = useState("");
     const [showPasswords, setshowPasswords] = useState(false);
 
-    const {user, setUser} = useContext(UserAuthContext);
+    const {setUser} = useContext(UserAuthContext);
 
     // errors comming from fetching backend. they are managed separatly form native errors
     const [httpErrors, setHttpErrors] = useState<string[] | undefined>(undefined);
