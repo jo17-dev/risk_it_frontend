@@ -23,6 +23,9 @@ import MyAccountPage from './pages/MyAccountPage'
 import AddTradingAgentPage from './pages/AddTradingAgentPage'
 import TradingAgentsPage from './pages/TradingAgentsPage'
 import TradingAgentViewPage from './pages/TradingAgentViewPage'
+import axios from 'axios'
+
+axios.defaults.withCredentials = true;
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

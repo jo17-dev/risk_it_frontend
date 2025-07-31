@@ -4,6 +4,13 @@ export const blueCompleteLogoPath = "/risk_it_logo.svg";
 export const blueHalfLogoPath = "/risk_it_logo512x512.svg";
 export const contactEmail = "risk_it_project@gmail.com"
 
+export const baseBackendUrl = "http://localhost:4500"
+
+export const enpointSendOtp = "/verify-email/generate";
+export const endpointSignUp = "/sign-up";
+export const endpointLogin = "/login";
+export const endpointVerifyOTPCode = "/verify-email/check-status";
+
 
 // tuto paths
 export const video_tutoHowToCreateKucoinApi ="/videos/tuto-how-to-create-a-kucoin-api-for-risk-it-project.webm";
