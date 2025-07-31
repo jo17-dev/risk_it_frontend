@@ -1,3 +1,4 @@
+import { cookieNames } from "./common";
 import { getCookie } from "./cookieManagement";
 
 /**
@@ -7,8 +8,8 @@ import { getCookie } from "./cookieManagement";
  * @returns {User}
  */
 const authCheck = ()=>{
-    console.log(getCookie('user_datas'))
-    const trahsUserDatas = getCookie('user_datas');
+    console.log(getCookie(cookieNames.user_datas))
+    const trahsUserDatas = getCookie(cookieNames.user_datas);
     if(trahsUserDatas){
 
         const userDatas = JSON.parse(trahsUserDatas);

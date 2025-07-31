@@ -11,13 +11,15 @@ import { baseBackendUrl, endpointVerifyOTPCode } from "../../helpers/common";
 
 // custom modal who do wether action you want by passing functions and datas to be used by those functions.
 const VerifyEmailForm = (
-    {open, setOpen, onSubmit, onActionCanceled, datas=undefined}
+    {open, setOpen, onSubmit, onActionCanceled, datas=undefined, navigateNextTo=undefined, onEmailConfirmed=()=>{}}
     :{
         open: boolean, // the current openState
         datas?: any, // the datas that will be used into the choice handlers
         setOpen: React.Dispatch<React.SetStateAction<boolean>>,
         onSubmit: ()=>Promise<AxiosResponse<CustomResponse>>, // confirm handler
-        onActionCanceled: (params:any)=>void // cancel handler
+        onActionCanceled: (params:any)=>void ,// cancel handler,
+        onEmailConfirmed?: ()=>void, // execute someting else when evrything is ok, but before an eventually navigateNextTo ( that will overide any navigation use in this functino)
+        navigateNextTo?: string // allows to show where to navigate after email validation or even not to!.
     }
 )=>{
     const [authDigits, setAuthDigits] = useState<string>("");
@@ -68,11 +70,16 @@ const VerifyEmailForm = (
             authDigits: authDigits
         })
         .then(()=>{
+            onEmailConfirmed();
             setIsToastOpened(true);
             setTimeout(()=>{
                 handleToastClose();
-                navigate('/dashboard/my_account');
-            }, 4000)
+                if(navigateNextTo){
+                    navigate(navigateNextTo);
+                }else{
+                    setOpen(false);
+                }
+            }, 3000)
         }).catch((reason: AxiosError<CustomResponse>)=>{
             setHttpErrors(
                 reason.response?.data.code.map((value)=>{
