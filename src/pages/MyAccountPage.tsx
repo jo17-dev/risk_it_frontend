@@ -14,9 +14,9 @@ import CustomEditableTableRow from "../components/CustomEditableTableRow";
 import authCheck from "../helpers/authCheck";
 import axios, { type AxiosError} from "axios";
 import { baseBackendUrl, cookieNames, endpointUpdateUser, enpointSendOtp } from "../helpers/common";
-import type { CustomResponse } from "../helpers/types";
+import type { CustomResponse, Insight } from "../helpers/types";
 import { StatusCode } from "../helpers/StatusCode";
-import {updateCookie } from "../helpers/cookieManagement";
+import {getCookie, updateCookie } from "../helpers/cookieManagement";
 import VerifyEmailForm from "../components/forms/VerifyEmailForm";
 
 const MyAccountPage = ()=>{
@@ -31,7 +31,7 @@ const MyAccountPage = ()=>{
     const [newEmail, setNewEmail] = useState<string | undefined>(undefined);
 
     const navigate:NavigateFunction = useNavigate();
-    const [insights, setInsights] = useState({
+    const [insights, setInsights] = useState<Insight> ({
         percentageAmmountPerTrade: 10,
         activeProvidersNber: 2,
         totalProvidersNber: 3,
@@ -144,13 +144,54 @@ const MyAccountPage = ()=>{
         })
     }
 
-    const changerPercentageOfAmmountPerTrade = ()=>{
-        console.log("changing % of ammount per trades");
+    const changerPercentageOfAmmountPerTrade = (newData:number)=>{
+        // we first do some checks seeing that it's what we want
+        if(newData <0 || newData >= 100){
+            setUpdateError(["The number is supposed to be from 0 to 99"]);
+        }else if(!newData){
+            setUpdateError(["It supposed to be a number"]);
+
+        }else{// what
+            axios.patch(baseBackendUrl + endpointUpdateUser, {
+                percentageAmmountPerTrade: newData
+            })
+            .then(()=>{
+                if(user){
+                    updateCookie(cookieNames.user_datas, 'percentageAmmountPerTrade', newData);
+
+                    setInsights({
+                        ...insights,
+                        percentageAmmountPerTrade: newData
+                    })
+
+                    setIsUpdateToastOpened(true);
+                }
+            })
+            .catch((reason: AxiosError<CustomResponse>)=>{
+                console.error(reason);
+                console.log(reason.response?.data);
+                setUpdateError(
+                    reason.response?.data.code.map(
+                        (value) => StatusCode[value]
+                    )
+                );
+
+                setIsUpdateToastOpened(true);
+            })
+        }
+        setIsUpdateToastOpened(true);
+        console.log("changing % of ammount per trades", newData);
     }
 
     useEffect(()=>{
         const user = authCheck();
         user ? setUser(user) : navigate("/log-in");
+
+        // temporary code
+        setInsights({
+            ...insights,
+            percentageAmmountPerTrade: JSON.parse(getCookie(cookieNames.user_datas) as string)?.percentageAmmountPerTrade
+        })
         
     }, [])
     

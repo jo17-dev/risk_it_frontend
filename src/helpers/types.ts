@@ -93,3 +93,17 @@ export type TraderAgent = {
 }
 
 export type CustomResponse = {code: string[], datas: any}
+
+export type Insight = {
+            percentageAmmountPerTrade: number,
+            activeProvidersNber: number,
+            totalProvidersNber: number,
+            personalProvidersNber: number,
+            activeTradersAgentNumber: number,
+            totalTradersAgentNumber: number,
+            totalAmmountTraded: number,
+            totalBenefice: number,
+            usageItem: " 4 months (52 weeks)",
+            // ************************************** VAS FALLOIR REFACTORISER POUR AVOIR CURENTPLAN GLOBALEMENT AFIN DE L'UTILISER
+            currentPlan?: PricingPlanItem
+}
