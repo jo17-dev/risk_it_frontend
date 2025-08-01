@@ -3,9 +3,17 @@ import SideBar from "../layouts/SideBar";
 import Header from "../layouts/auth/Header";
 import MainTitle from "../components/MainTitle";
 import PricingPlan from "../components/PricingPlan";
-import { pricingPlans } from "../mocks/pricing.mock";
+import { useEffect, useState } from "react";
+import { type CustomResponse, type PricingPlanItem } from "../helpers/types";
+import axios, { AxiosError, type AxiosResponse } from "axios";
+import { baseBackendUrl, endpointGetAllPricingPlans } from "../helpers/common";
+import { useNavigate, type NavigateFunction } from "react-router-dom";
 
 const PricingPage = ()=>{
+
+    const [pricingPlans, setPricingPlan] = useState<PricingPlanItem[]>([]);
+
+    const navigate:NavigateFunction = useNavigate();
 
     const styles = {
         mainContentContainer: {
@@ -19,6 +27,22 @@ const PricingPage = ()=>{
             marginTop: '4rem'
         },
     }
+
+    useEffect(()=>{
+        axios.get(baseBackendUrl + endpointGetAllPricingPlans)
+        .then((value: AxiosResponse<CustomResponse>)=>{
+            console.log("values got:: ", value.data);
+            setPricingPlan(
+                value.data.datas?.pricingPlans.map(
+                    (item:PricingPlanItem)=> item
+                )
+            )
+        })
+        .catch((reason: AxiosError<CustomResponse>)=>{
+            console.error(reason);
+            navigate("/500");
+        })
+    }, []);
 
     return (
         <Stack direction={"row"}>

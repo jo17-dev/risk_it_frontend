@@ -52,6 +52,8 @@ createRoot(document.getElementById('root')!).render(
               <Route path='/dashboard/live_help' Component={LiveHelpPage} />
               <Route path='/dashboard/faq' Component={FAQPage} />
               <Route path='/dashboard/my_account' Component={MyAccountPage} />
+              <Route path='/500' Component={Error500Page} />
+              <Route path='/401' Component={Error401Page} />
               <Route path='*' Component={Error404Page} />
             </Routes>
           </BrowserRouter>

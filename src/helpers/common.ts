@@ -11,6 +11,7 @@ export const endpointSignUp = "/sign-up";
 export const endpointLogin = "/login";
 export const endpointVerifyOTPCode = "/verify-email/check-status";
 export const endpointUpdateUser = "/user";
+export const endpointGetAllPricingPlans = "/pricing_plan"
 
 export const cookieNames = {
     user_datas: 'user_datas'
