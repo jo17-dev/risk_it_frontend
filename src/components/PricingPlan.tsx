@@ -20,6 +20,7 @@ const PricingPlan = (
     const [isModalOpened, setIsModalOpened] = useState<boolean>(false); // tells wether the modal is opened or closed
     const [isToastOpened, setIsToastOpened] = useState<boolean>(false);
     const [planUpdateError, setPlanUpdateError] = useState<string | undefined>(undefined); // http errors when a request to update the current plans is not sucessfull
+    const [isLoading, setIsLoading] = useState<boolean>(false); // loading state of http request for animations
 
 
     const outlineColor = (
@@ -55,19 +56,23 @@ const PricingPlan = (
     // make the request to select this plan as the client's plan
     const handleChoosePlanSubmition = (planId:string)=>{
         setPlanUpdateError(undefined);
+        setIsLoading(true);
         axios.patch(baseBackendUrl + endpointChoosePlan, {
             planId: planId
         })
         .then((value: AxiosResponse<CustomResponse>)=>{
             onPlanUpdate()
             console.log(value);
-            setIsToastOpened(true);
         })
         .catch((reason: AxiosError<CustomResponse>)=>{
             setPlanUpdateError(
                 reason.response?.data.code.map((value)=> StatusCode[value]).join(". ")
             )
             console.log(reason.response?.data);
+        })
+        .finally(()=>{
+            setIsLoading(false);
+            setIsToastOpened(true);
         })
     }
 
@@ -97,6 +102,7 @@ const PricingPlan = (
                  disabled={isCurrentPlan || !isPlanAvaliable}
                  onClickCapture={handleChoosePlanClick}
                  variant="contained"
+                 loading={isLoading}
                  > 
                     { 
                         isCurrentPlan ? 
