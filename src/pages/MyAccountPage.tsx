@@ -186,6 +186,7 @@ const MyAccountPage = ()=>{
     useEffect(()=>{
         const user = authCheck();
         user ? setUser(user) : navigate("/log-in");
+        return;
 
         // temporary code
         setInsights({

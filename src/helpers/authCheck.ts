@@ -10,7 +10,7 @@ import { getCookie } from "./cookieManagement";
 const authCheck = ()=>{
     console.log(getCookie(cookieNames.user_datas))
     const trahsUserDatas = getCookie(cookieNames.user_datas);
-    if(trahsUserDatas){
+    if(trahsUserDatas != undefined){
 
         const userDatas = JSON.parse(trahsUserDatas);
 

@@ -54,7 +54,8 @@ const PricingPage = ()=>{
                     <Stack spacing={8} direction={'row'} sx={styles.pricingContainer}>
                         {
                             pricingPlans.map((value, index)=>
-                            <PricingPlan 
+                            <PricingPlan
+                             _id={value._id}
                              name={value.name} 
                              description={value.description} 
                              price={value.price} 

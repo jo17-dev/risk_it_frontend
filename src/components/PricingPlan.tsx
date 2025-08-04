@@ -1,23 +1,25 @@
-import { Box, Button, Stack, Typography, useTheme } from "@mui/material";
+import { Alert, Box, Button, Snackbar, Stack, Typography, useTheme } from "@mui/material";
 import DoneAllIcon from '@mui/icons-material/DoneAll';
+import CustomisableModal from "./modals/CustomisableModal";
+import { useState } from "react";
+import axios, { AxiosError, type AxiosResponse } from "axios";
+import { baseBackendUrl, endpointChoosePlan } from "../helpers/common";
+import type { CustomResponse, PricingPlanItem } from "../helpers/types";
 
 const PricingPlan = (
-        {name, description, price, actionText="Buy now", advantages= [], isCurrentPlan, isPlanAvaliable}:
-        {
-            name:string,
-            description:string // description of the princig plan,
-            price: string // price
-            actionText?:string // buy now ? signup for free ?
-            advantages?: string[],
-            isCurrentPlan: boolean,
-            isPlanAvaliable: boolean
-        }
+        {_id, name, description, price, actionText="Buy now", advantages= [], isCurrentPlan, isPlanAvaliable}:
+        PricingPlanItem
 )=>{
 
     const theme = useTheme();
 
+    const [isModalOpened, setIsModalOpened] = useState<boolean>(false); // tells wether the modal is opened or closed
+    const [isToastOpened, setIsToastOpened] = useState<boolean>(false);
+    const [isActualPlan, setIsActualPlan] = useState<boolean>(isCurrentPlan);
+
+
     const outlineColor = (
-        isCurrentPlan ? theme.palette.success.main 
+        isActualPlan ? theme.palette.success.main 
         : isPlanAvaliable ?  
             theme.palette.primary.main
             : theme.palette.grey[700]
@@ -46,8 +48,32 @@ const PricingPlan = (
         }
     }
 
+    // make the request to select this plan as the client's plan
+    const handleChoosePlanSubmition = (planId:string)=>{
+        axios.patch(baseBackendUrl + endpointChoosePlan, {
+            planId: planId
+        })
+        .then((value: AxiosResponse<CustomResponse>)=>{
+            console.log(value);
+            setIsToastOpened(true);
+            setIsActualPlan(true);
+        })
+        .catch((reason: AxiosError<CustomResponse>)=>{
+            console.log(reason.response?.data);
+        })
+    }
+
+    const handleChoosePlanClick = ()=>{
+        console.log("trying to handle chosse a new plan");
+        setIsModalOpened(true);
+    }
+
+    const handleToastClose = ()=>{
+        setIsToastOpened(false);
+    }
 
     return (
+        <>
         <Stack sx={styles.mainContainer} spacing={2}>
             <Box sx={styles.borderBottom}>
                 <Typography component={"h2"} variant="h4">
@@ -60,11 +86,12 @@ const PricingPlan = (
                 <Typography component={"h4"} variant="h4" sx={styles.marginTop} > {price} </Typography>
                 <Button
                  sx={{...styles.marginTop, ...styles.btn}}
-                 disabled={isCurrentPlan || !isPlanAvaliable}
+                 disabled={isActualPlan || !isPlanAvaliable}
+                 onClickCapture={handleChoosePlanClick}
                  variant="contained"
                  > 
                     { 
-                        isCurrentPlan ? 
+                        isActualPlan ? 
                         "This is your current plan"
                         : !isPlanAvaliable ? "Not available right now"
                         : actionText
@@ -90,6 +117,34 @@ const PricingPlan = (
                 </Stack>
             </Box>
         </Stack>
+        <CustomisableModal
+            open={isModalOpened}
+            setOpen={setIsModalOpened}
+            onActionCanceled={()=>{}}
+            onActionconfirmed={handleChoosePlanSubmition}
+            datas={_id}
+        />
+        <Snackbar 
+        sx={{marginTop: '4rem'}}
+            open={isToastOpened}
+            autoHideDuration={5000}
+            color="success"
+            anchorOrigin={{vertical: 'top', horizontal: 'right'}}
+            onClose={handleToastClose}
+        >
+            <Alert
+                onClose={handleToastClose}
+                severity="success"
+                variant="filled"
+                sx={{ width: '100%' }}
+            >
+                <Typography>
+                    An email has been sent to your 
+                    email 
+                </Typography>
+            </Alert>
+        </Snackbar>
+        </>
     )
 }
 

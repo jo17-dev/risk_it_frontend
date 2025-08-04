@@ -55,6 +55,7 @@ export type ProviderPlatForm = "telegram" | "instagram" | undefined
 
 export type PrincingPlan = "beta" | "standard" | "vip"
 export type PricingPlanItem = {
+    _id:string,
     name: string;
     description: string; 
     price: string; 
