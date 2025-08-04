@@ -15,20 +15,7 @@ const PricingPage = ()=>{
 
     const navigate:NavigateFunction = useNavigate();
 
-    const styles = {
-        mainContentContainer: {
-            width: "95%",
-            marginInline: "auto"
-        },
-        pricingContainer: {
-            justifyItems: 'center',
-            marginInline: 'auto',
-            width: 'fit-content',
-            marginTop: '4rem'
-        },
-    }
-
-    useEffect(()=>{
+    const fetchPlans = ()=>{
         axios.get(baseBackendUrl + endpointGetAllPricingPlans)
         .then((value: AxiosResponse<CustomResponse>)=>{
             console.log("values got:: ", value.data);
@@ -42,6 +29,27 @@ const PricingPage = ()=>{
             console.error(reason);
             navigate("/500");
         })
+    }
+
+    const styles = {
+        mainContentContainer: {
+            width: "95%",
+            marginInline: "auto"
+        },
+        pricingContainer: {
+            justifyItems: 'center',
+            marginInline: 'auto',
+            width: 'fit-content',
+            marginTop: '4rem'
+        },
+    }
+
+    const onPlanUpdate = ()=>{
+        fetchPlans();
+    }
+
+    useEffect(()=>{
+        fetchPlans();
     }, []);
 
     return (
@@ -55,14 +63,8 @@ const PricingPage = ()=>{
                         {
                             pricingPlans.map((value, index)=>
                             <PricingPlan
-                             _id={value._id}
-                             name={value.name} 
-                             description={value.description} 
-                             price={value.price} 
-                             actionText={value.actionText}
-                             advantages={value.advantages}
-                             isCurrentPlan={value.isCurrentPlan}
-                             isPlanAvaliable={value.isPlanAvaliable}
+                             plan={value}
+                             onPlanUpdate={onPlanUpdate}
                              key={index}
                             />
                             )

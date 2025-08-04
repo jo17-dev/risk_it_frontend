@@ -5,21 +5,25 @@ import { useState } from "react";
 import axios, { AxiosError, type AxiosResponse } from "axios";
 import { baseBackendUrl, endpointChoosePlan } from "../helpers/common";
 import type { CustomResponse, PricingPlanItem } from "../helpers/types";
+import { StatusCode } from "../helpers/StatusCode";
 
 const PricingPlan = (
-        {_id, name, description, price, actionText="Buy now", advantages= [], isCurrentPlan, isPlanAvaliable}:
-        PricingPlanItem
+        {plan:{_id, name, description, price, actionText="Buy now", advantages= [], isCurrentPlan, isPlanAvaliable}, onPlanUpdate}:
+        {
+            plan: PricingPlanItem,
+            onPlanUpdate: ()=>void
+        }
 )=>{
 
     const theme = useTheme();
 
     const [isModalOpened, setIsModalOpened] = useState<boolean>(false); // tells wether the modal is opened or closed
     const [isToastOpened, setIsToastOpened] = useState<boolean>(false);
-    const [isActualPlan, setIsActualPlan] = useState<boolean>(isCurrentPlan);
+    const [planUpdateError, setPlanUpdateError] = useState<string | undefined>(undefined); // http errors when a request to update the current plans is not sucessfull
 
 
     const outlineColor = (
-        isActualPlan ? theme.palette.success.main 
+        isCurrentPlan ? theme.palette.success.main 
         : isPlanAvaliable ?  
             theme.palette.primary.main
             : theme.palette.grey[700]
@@ -50,15 +54,19 @@ const PricingPlan = (
 
     // make the request to select this plan as the client's plan
     const handleChoosePlanSubmition = (planId:string)=>{
+        setPlanUpdateError(undefined);
         axios.patch(baseBackendUrl + endpointChoosePlan, {
             planId: planId
         })
         .then((value: AxiosResponse<CustomResponse>)=>{
+            onPlanUpdate()
             console.log(value);
             setIsToastOpened(true);
-            setIsActualPlan(true);
         })
         .catch((reason: AxiosError<CustomResponse>)=>{
+            setPlanUpdateError(
+                reason.response?.data.code.map((value)=> StatusCode[value]).join(". ")
+            )
             console.log(reason.response?.data);
         })
     }
@@ -86,12 +94,12 @@ const PricingPlan = (
                 <Typography component={"h4"} variant="h4" sx={styles.marginTop} > {price} </Typography>
                 <Button
                  sx={{...styles.marginTop, ...styles.btn}}
-                 disabled={isActualPlan || !isPlanAvaliable}
+                 disabled={isCurrentPlan || !isPlanAvaliable}
                  onClickCapture={handleChoosePlanClick}
                  variant="contained"
                  > 
                     { 
-                        isActualPlan ? 
+                        isCurrentPlan ? 
                         "This is your current plan"
                         : !isPlanAvaliable ? "Not available right now"
                         : actionText
@@ -128,19 +136,23 @@ const PricingPlan = (
         sx={{marginTop: '4rem'}}
             open={isToastOpened}
             autoHideDuration={5000}
-            color="success"
+            color={planUpdateError ? "error" : "success"}
             anchorOrigin={{vertical: 'top', horizontal: 'right'}}
             onClose={handleToastClose}
         >
             <Alert
                 onClose={handleToastClose}
-                severity="success"
+                severity={planUpdateError ? "error" : "success"}
                 variant="filled"
                 sx={{ width: '100%' }}
             >
                 <Typography>
-                    An email has been sent to your 
-                    email 
+                    {
+                        !planUpdateError ? 
+                            "An email has been sent to you for payment instructions."
+                        :   "Failed to choose the plan; " + planUpdateError 
+                    }
+                     
                 </Typography>
             </Alert>
         </Snackbar>
