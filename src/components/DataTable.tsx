@@ -85,7 +85,6 @@ const DataTable = ({rows, cols, fetchRows}:
     }
 
     return (
-        <>
         <DataGrid
             loading={isLoading}
             getRowClassName={
@@ -117,8 +116,6 @@ const DataTable = ({rows, cols, fetchRows}:
             pageSizeOptions={[5, 10, 30]}
             
         />
-        <p> meta datas:: {JSON.stringify(metadata)} </p>
-        </>
     )
 }
 
