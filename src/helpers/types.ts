@@ -108,3 +108,14 @@ export type Insight = {
             // ************************************** VAS FALLOIR REFACTORISER POUR AVOIR CURENTPLAN GLOBALEMENT AFIN DE L'UTILISER
             currentPlan?: PricingPlanItem
 }
+
+// pagination model for datastables  e
+export type PaginationModel = {
+    page: number,
+    pageSize: number
+};
+
+// Pagination MetaDatas for datatables  like total rows in db
+export type PaginationMetaData = {
+    totalRows: number
+}

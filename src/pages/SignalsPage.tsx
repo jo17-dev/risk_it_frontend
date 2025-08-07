@@ -1,35 +1,29 @@
 import {Stack} from "@mui/material";
-import { useEffect, useState } from "react";
-import type { Signal } from "../helpers/types";
+import { useState } from "react";
+import type { PaginationModel, Signal } from "../helpers/types";
 import type { GridColDef } from "@mui/x-data-grid";
 import SideBar from "../layouts/SideBar";
 import Header from "../layouts/auth/Header";
 import MainTitle from "../components/MainTitle";
 import DataTable from "../components/DataTable";
+import axios from "axios";
+import { baseBackendUrl, endpointSignalList } from "../helpers/common";
 
 const SignalsPage = ()=>{
 
-    const [signals, setSignals] = useState<Signal[]>([]);
+    const [signals] = useState<Signal[]>([]);
 
-    useEffect(()=>{
-        setSignals(()=>{
-            const result: Signal[] = [];
-            for(let i=0; i<45; i++){
-                result.push({
-                    id: (i+1).toString(),
-                    pair: "TRUMP/USDT",
-                    tp: [1.12, 1.127, 1.14],
-                    sl: 1.10,
-                    entryUpperBorn: 1.095,
-                    entryLowerBorn: 1.07,
-                    createdAt: new Date(),
-                    type: "crypto"
-                })
+
+    // signals fetcher. we just tell to table component where to find it hahah
+    const fetchSignals = (paginationModel: PaginationModel)=>{
+
+        return axios.get(baseBackendUrl + endpointSignalList, {
+            params: {
+                page: paginationModel.page,
+                pageSize: paginationModel.pageSize
             }
-
-            return result;
         })
-    }, []);
+    }
 
 
     const columns: GridColDef<Signal>[] = [
@@ -121,7 +115,7 @@ const SignalsPage = ()=>{
                 <Header />
                 <Stack sx={styles.mainContentContainer}>
                     <MainTitle content="My signals" />
-                    <DataTable rows={signals} cols={columns} />
+                    <DataTable fetchRows={fetchSignals} rows={signals} cols={columns} />
                 </Stack>
             </Stack>
         </Stack>
