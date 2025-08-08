@@ -1,27 +1,60 @@
 import {useState } from "react";
-import type { ProviderPlatForm } from "../helpers/types";
+import type { CustomNotifType, CustomResponse } from "../helpers/types";
 import { Box, List, ListItem, ListItemText, Stack, Typography } from "@mui/material";
 import SideBar from "../layouts/SideBar";
 import Header from "../layouts/auth/Header";
 import MainTitle from "../components/MainTitle";
 import AddProviderForm from "../components/forms/AddProviderForm";
 import CreateSessionForm from "../components/modals/CreateSessionForm";
+import { StatusCode } from "../helpers/StatusCode";
+import Notification from "../components/Notification";
 
-const CurrentTradesPage = ()=>{
+
+const AddproviderPage = ()=>{
 
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
-
-    const onAddProviderSubmit = (
-        {platform, platformName, providerVisibility}:
+    const [notifDatas, setNotifDatas] = useState<
         {
-            platform: ProviderPlatForm,
-            platformName: string,
-            providerVisibility: string
-        }
-    )=>{
-        console.log("form - add provider submited ", platform, platformName, providerVisibility);
-        setIsModalOpen(true);
+            content: string, 
+            notifType: CustomNotifType, 
+            isDisplayed: boolean
+        }>({
+            content: "",
+            notifType: "success",
+            isDisplayed: false
+        });
+
+    // executed after the provider has been added sucessfully
+    const onAddProviderSuccessed = (datas: CustomResponse)=>{
+        console.log("saved");
+        console.log(datas);
+        setNotifDatas({
+            content: "The provider "+ (datas.datas?.createdItem?.platformName || "") + " has been created !",
+            notifType: "success",
+            isDisplayed: true
+        });
+        setIsModalOpen(true); // displaying the create session form
+    }
+
+    const onAddProviderFailed =(datas: CustomResponse)=>{
+        console.log("saved");
+        console.error(datas);
+
+        setNotifDatas({
+            content: "Error: " + datas.code.map(value=>StatusCode[value]).join('. ') ,
+            notifType: "error",
+            isDisplayed: true
+        });
+    }
+
+    const setIsToastOpened = (value: boolean)=>{
+        setNotifDatas((prev)=>{
+            return {
+                ...prev,
+                isDisplayed: value
+            }
+        });
     }
 
 
@@ -59,6 +92,7 @@ const CurrentTradesPage = ()=>{
 
 
         return (
+        <>
         <Stack direction={"row"}>
             <SideBar />
             <Stack>
@@ -68,7 +102,10 @@ const CurrentTradesPage = ()=>{
                     <Stack direction={"row"} marginTop={'4rem'} width={"fit-content"} spacing={15}>
                         <Box sx={{...styles.aside, marginInline: "auto", }}>
                             <Typography variant="h5" component={"h5"} sx={styles.textTitle} > Fill out this form to add a provider </Typography>
-                            <AddProviderForm onSubmit={onAddProviderSubmit} />
+                            <AddProviderForm 
+                                onSubmitSuceeded={onAddProviderSuccessed}
+                                onSubmitNotSucceed={onAddProviderFailed} 
+                                />
                         </Box>
                         <Stack sx={styles.aside} component={"aside"}>
                             <Typography variant="h5" component={"h5"} sx={styles.textTitle} > Important Notes </Typography>
@@ -106,8 +143,15 @@ const CurrentTradesPage = ()=>{
                 onActionCanceled={()=>{}}
             />
         </Stack>
+        <Notification 
+        content={notifDatas.content}
+        notifType={notifDatas.notifType}
+        isToastOpened={notifDatas.isDisplayed}
+        setIsToastOpened={setIsToastOpened}
+        />
+        </>
     )
     
 }
 
-export default CurrentTradesPage;
+export default AddproviderPage;

@@ -119,3 +119,5 @@ export type PaginationModel = {
 export type PaginationMetaData = {
     totalRows: number
 }
+
+export type CustomNotifType = "error" | "success";

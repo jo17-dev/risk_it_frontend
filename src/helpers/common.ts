@@ -15,6 +15,7 @@ export const endpointGetAllPricingPlans = "/pricing_plan";
 export const endpointChoosePlan = "/pricing_plan/current";
 export const endpointSignalList = "/signals";
 export const endpointProviderList = "/providers";
+export const endpointProviderAdd = "/providers"
 
 export const cookieNames = {
     user_datas: 'user_datas'
