@@ -8,9 +8,12 @@ import AddProviderForm from "../components/forms/AddProviderForm";
 import CreateSessionForm from "../components/modals/CreateSessionForm";
 import { StatusCode } from "../helpers/StatusCode";
 import Notification from "../components/Notification";
+import { useNavigate, type NavigateFunction } from "react-router-dom";
 
 
 const AddproviderPage = ()=>{
+
+    const navigate:NavigateFunction = useNavigate();
 
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
@@ -25,7 +28,7 @@ const AddproviderPage = ()=>{
             isDisplayed: false
         });
 
-    // executed after the provider has been added sucessfully
+    // executed after the provider has been sucessfully added 
     const onAddProviderSuccessed = (datas: CustomResponse)=>{
         console.log("saved");
         console.log(datas);
@@ -37,6 +40,8 @@ const AddproviderPage = ()=>{
         setIsModalOpen(true); // displaying the create session form
     }
 
+
+    // the the provider creation fails
     const onAddProviderFailed =(datas: CustomResponse)=>{
         console.log("saved");
         console.error(datas);
@@ -48,6 +53,7 @@ const AddproviderPage = ()=>{
         });
     }
 
+    // when the session creation failed at any time
     const onCreateSessionFailed = (datas: CustomResponse)=>{
             setNotifDatas({
             content: "Error: " + datas.code.map(value=>StatusCode[value]).join('. ') ,
@@ -56,6 +62,19 @@ const AddproviderPage = ()=>{
         });
     }
 
+    // the the session creation suceed
+    const onCreateSessionSucceed = (datas: CustomResponse)=>{
+        setNotifDatas({
+            content: "The session has been created !",
+            notifType: "success",
+            isDisplayed: true
+        });
+        navigate("/dashboard/providers");
+    }
+
+
+
+    // a hook-like function to open the toast
     const setIsToastOpened = (value: boolean)=>{
         setNotifDatas((prev)=>{
             return {
@@ -65,10 +84,6 @@ const AddproviderPage = ()=>{
         });
     }
 
-
-    const onAddSessionSubmit = (params:any)=>{
-        console.log("form - creation session - submited ", params);
-    }
 
     const styles = {
         mainContentContainer: {
@@ -148,6 +163,7 @@ const AddproviderPage = ()=>{
                 open={isModalOpen} 
                 setOpen={setIsModalOpen}
                 onRequestFailed={onCreateSessionFailed}
+                onRequestSucced={onCreateSessionSucceed}
                 onActionCanceled={()=>{}}
             />
         </Stack>
