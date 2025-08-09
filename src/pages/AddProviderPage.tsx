@@ -48,6 +48,14 @@ const AddproviderPage = ()=>{
         });
     }
 
+    const onCreateSessionFailed = (datas: CustomResponse)=>{
+            setNotifDatas({
+            content: "Error: " + datas.code.map(value=>StatusCode[value]).join('. ') ,
+            notifType: "error",
+            isDisplayed: true
+        });
+    }
+
     const setIsToastOpened = (value: boolean)=>{
         setNotifDatas((prev)=>{
             return {
@@ -139,7 +147,7 @@ const AddproviderPage = ()=>{
             <CreateSessionForm 
                 open={isModalOpen} 
                 setOpen={setIsModalOpen}
-                onSubmit={onAddSessionSubmit}
+                onRequestFailed={onCreateSessionFailed}
                 onActionCanceled={()=>{}}
             />
         </Stack>

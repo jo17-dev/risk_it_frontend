@@ -16,6 +16,8 @@ export const endpointChoosePlan = "/pricing_plan/current";
 export const endpointSignalList = "/signals";
 export const endpointProviderList = "/providers";
 export const endpointProviderAdd = "/providers"
+export const endpointTelegramSendCode = "/telegram/send-code";
+export const endpointTelegramCreateSession = "/telegram/verify-code";
 
 export const cookieNames = {
     user_datas: 'user_datas'
