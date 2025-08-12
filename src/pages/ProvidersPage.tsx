@@ -11,13 +11,14 @@ import DeleteSharpIcon from '@mui/icons-material/DeleteSharp';
 import type { GridRowId } from "@mui/x-data-grid";
 import CustomisableModal from "../components/modals/CustomisableModal";
 import axios, { AxiosError, type AxiosResponse } from "axios";
-import { baseBackendUrl, endpointProviderList } from "../helpers/common";
+import { baseBackendUrl, endpointProviderList, endpointProviders } from "../helpers/common";
 import { useNavigate, type NavigateFunction } from "react-router-dom";
 import PowerSettingsNewIcon from '@mui/icons-material/PowerSettingsNew';
 import { formateDate } from "../helpers/formateDate.ts";
 import CreateSessionForm from "../components/modals/CreateSessionForm";
 import { StatusCode } from "../helpers/StatusCode.ts";
 import Notification from "../components/Notification";
+import EditableField from "../components/EditableField.tsx";
 
 const ProvidersPage = ()=>{
 
@@ -46,24 +47,42 @@ const ProvidersPage = ()=>{
             isDisplayed: false
         });
     
-        // when the session creation failed at any time
-        const onCreateSessionFailed = (datas: CustomResponse)=>{
-                setNotifDatas({
-                content: "Error: " + datas.code.map(value=>StatusCode[value]).join('. ') ,
-                notifType: "error",
-                isDisplayed: true
-            });
-        }
-    
-        // the the session creation suceed
-        const onCreateSessionSucceed = (datas: CustomResponse)=>{
+    // when the session creation failed at any time
+    const onCreateSessionFailed = (datas: CustomResponse)=>{
             setNotifDatas({
-                content: "The session has been created !",
-                notifType: "success",
-                isDisplayed: true
-            });
-            dataTableRef.current?.refresh();
-        }
+            content: "Error: " + datas.code.map(value=>StatusCode[value]).join('. ') ,
+            notifType: "error",
+            isDisplayed: true
+        });
+    }
+
+    // the the session creation suceed
+    const onCreateSessionSucceed = (datas: CustomResponse)=>{
+        setNotifDatas({
+            content: "The session has been created !",
+            notifType: "success",
+            isDisplayed: true
+        });
+        dataTableRef.current?.refresh();
+    }
+
+    // when editiion is sucessfull
+    const onGeneralEditSucceed = (datas: CustomResponse)=>{
+        console.log("edit succeed");
+        setNotifDatas({
+            content: "Successfully updated",
+            notifType: "success",
+            isDisplayed: true
+        });
+        dataTableRef.current?.refresh();
+    }
+        const onGeneralEditFailed = (datas: CustomResponse)=>{
+            setNotifDatas({
+            content: "Sorry about that: " + datas.code.map(value=>StatusCode[value]).join('. ') ,
+            notifType: "error",
+            isDisplayed: true
+        });
+    }
 
     const dataTableRef = useRef<DataTableRef>(null);
 
@@ -118,9 +137,15 @@ const ProvidersPage = ()=>{
         });
     }
 
+// edit Platform Name
+    const editPlatformName = (body:object)=>{
+        console.log("real final body", body);
+        return axios.patch(baseBackendUrl + endpointProviders, {
+            ...body
+        });
+    }
+
     
-
-
     const columns: GridColDef<Provider>[] = [
         {
             field: "id",
@@ -133,7 +158,16 @@ const ProvidersPage = ()=>{
             minWidth:100,
             flex: 1,
             align: 'center',
-            headerAlign: 'center'
+            headerAlign: 'center',
+            renderCell: (params)=>{
+                return <EditableField 
+                defautvalue={params.row.platformName}
+                label="platformName"
+                onFailed={onGeneralEditFailed}
+                onSucceed={onGeneralEditSucceed}
+                onSave={(datas)=>editPlatformName({...datas, id: params.row.id})}
+                 />
+            }
         },
         {
             field: "status",

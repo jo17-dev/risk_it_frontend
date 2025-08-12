@@ -14,6 +14,7 @@ export const endpointUpdateUser = "/user";
 export const endpointGetAllPricingPlans = "/pricing_plan";
 export const endpointChoosePlan = "/pricing_plan/current";
 export const endpointSignalList = "/signals";
+export const endpointProviders = "/providers";
 export const endpointProviderList = "/providers";
 export const endpointProviderAdd = "/providers"
 export const endpointTelegramSendCode = "/telegram/send-code";
