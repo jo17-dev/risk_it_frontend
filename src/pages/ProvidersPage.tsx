@@ -3,14 +3,16 @@ import SideBar from "../layouts/SideBar";
 import Header from "../layouts/auth/Header";
 import MainTitle from "../components/MainTitle";
 import DataTable from "../components/DataTable";
-import type { Provider } from "../helpers/types";
-import { useEffect, useState } from "react";
+import type { CustomResponse, PaginationModel, Provider } from "../helpers/types";
+import { useRef, useState } from "react";
 import type { GridColDef } from "@mui/x-data-grid/models/colDef";
 import AddIcon from '@mui/icons-material/Add';
 import DeleteSharpIcon from '@mui/icons-material/DeleteSharp';
 import BorderColorOutlinedIcon from '@mui/icons-material/BorderColorOutlined';
 import type { GridRowId } from "@mui/x-data-grid";
 import CustomisableModal from "../components/modals/CustomisableModal";
+import axios, { AxiosError, type AxiosResponse } from "axios";
+import { baseBackendUrl, endpointProviderList } from "../helpers/common";
 
 const ProvidersPage = ()=>{
 
@@ -21,11 +23,34 @@ const ProvidersPage = ()=>{
 
     const [modalOpened, setModalOpened] = useState<boolean>(false); // modal opening state
 
+
+    // const providersTableRef = useRef
+
     const deleteProvider = (id:string)=>{
-        setProviders(()=>{
-            return providers.filter(
-                (value)=> value.id != id
-            )
+        axios.delete(baseBackendUrl + endpointProviderList, {
+            params: {
+                providerId: id
+            }
+        })
+        .then((value: AxiosResponse<CustomResponse>)=>{
+            console.log("deleted sucess");
+            console.log(value.data);
+        
+        })
+        .catch((reason: AxiosError<CustomResponse>)=>{
+            console.log("deleted failed");
+            console.log(reason.response?.data);
+        });
+
+    }
+
+    const fetchProviders = (paginationModel: PaginationModel)=>{
+
+        return axios.get(baseBackendUrl + endpointProviderList, {
+            params: {
+                page: paginationModel.page,
+                pageSize: paginationModel.pageSize
+            }
         })
     }
 
@@ -122,29 +147,6 @@ const ProvidersPage = ()=>{
         ])
     }
 
-    useEffect(()=>{
-
-        setProviders(
-            ()=>{
-                let providersList: Provider[] = [];
-                for(let i=0; i< 34; i++ ){
-                    providersList.push(
-                        {
-                            id: (i+1).toString(),
-                            platformName: (i % 3 == 0) ? "Telegram" : "Instagram",
-                            platform: (i % 3 == 0) ? "Telegram" : "Instagram",
-                            status: "disconnected",
-                            createdAt: new Date(),
-                            updatedAt: new Date()
-                        }
-                    );
-                }
-
-                return providersList;
-            }
-        )
-    }, []);
-
 
     const styles = {
         mainContentContainer: {
@@ -172,7 +174,7 @@ const ProvidersPage = ()=>{
                             <AddIcon />
                             New
                         </Button>
-                    <DataTable rows={providers} cols={columns} />
+                    <DataTable fetchRows={fetchProviders} rows={providers} cols={columns} />
                     <CustomisableModal datas={modalDatas} open={modalOpened} setOpen={setModalOpened}  onActionCanceled={()=>{}} onActionconfirmed={deleteProvider} />
                 </Stack>
             </Stack>

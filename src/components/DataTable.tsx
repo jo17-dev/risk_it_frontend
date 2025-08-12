@@ -1,5 +1,5 @@
 import { DataGrid, type GridColDef } from '@mui/x-data-grid';
-import { useEffect, useState } from 'react';
+import { useEffect, useImperativeHandle, useState } from 'react';
 import { type PaginationModel, type PaginationMetaData, type CustomResponse } from '../helpers/types';
 import type { AxiosResponse } from 'axios';
 import { useNavigate, type NavigateFunction } from 'react-router-dom';
@@ -29,7 +29,6 @@ const DataTable = ({rows, cols, fetchRows}:
     const [metadata, setMetadata] = useState<PaginationMetaData>({totalRows: 0});
 
     const [list, setList] = useState<Object[]>(rows);
-
 
     useEffect(()=>{
         console.log("metadata-- ", metadata);
