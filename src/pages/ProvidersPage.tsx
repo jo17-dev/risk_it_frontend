@@ -3,7 +3,7 @@ import SideBar from "../layouts/SideBar";
 import Header from "../layouts/auth/Header";
 import MainTitle from "../components/MainTitle";
 import DataTable from "../components/DataTable";
-import type { CustomResponse, PaginationModel, Provider } from "../helpers/types";
+import { type DataTableRef, type CustomResponse, type PaginationModel, type Provider } from "../helpers/types";
 import { useRef, useState } from "react";
 import type { GridColDef } from "@mui/x-data-grid/models/colDef";
 import AddIcon from '@mui/icons-material/Add';
@@ -24,6 +24,8 @@ const ProvidersPage = ()=>{
     const [modalOpened, setModalOpened] = useState<boolean>(false); // modal opening state
 
 
+    const dataTableRef = useRef<DataTableRef>(null);
+
     // const providersTableRef = useRef
 
     const deleteProvider = (id:string)=>{
@@ -35,7 +37,7 @@ const ProvidersPage = ()=>{
         .then((value: AxiosResponse<CustomResponse>)=>{
             console.log("deleted sucess");
             console.log(value.data);
-        
+            dataTableRef.current?.refresh();
         })
         .catch((reason: AxiosError<CustomResponse>)=>{
             console.log("deleted failed");
@@ -174,7 +176,7 @@ const ProvidersPage = ()=>{
                             <AddIcon />
                             New
                         </Button>
-                    <DataTable fetchRows={fetchProviders} rows={providers} cols={columns} />
+                    <DataTable fetchRows={fetchProviders} rows={providers} cols={columns} ref={dataTableRef} />
                     <CustomisableModal datas={modalDatas} open={modalOpened} setOpen={setModalOpened}  onActionCanceled={()=>{}} onActionconfirmed={deleteProvider} />
                 </Stack>
             </Stack>

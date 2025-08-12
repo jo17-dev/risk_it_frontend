@@ -122,6 +122,8 @@ export type PaginationMetaData = {
 
 export type CustomNotifType = "error" | "success";
 
+
+// ref stuffs fot datatables
 export interface DataTableRef {
   refresh: () => void;
 }
