@@ -24,6 +24,7 @@ import AddTradingAgentPage from './pages/AddTradingAgentPage'
 import TradingAgentsPage from './pages/TradingAgentsPage'
 import TradingAgentViewPage from './pages/TradingAgentViewPage'
 import axios from 'axios'
+import EditProviderPage from './pages/EditProviderPage'
 
 axios.defaults.withCredentials = true;
 
@@ -41,6 +42,7 @@ createRoot(document.getElementById('root')!).render(
               <Route path='/dashboard/providers' Component={ProvidersPage} />
               <Route path='/dashboard/providers/market' Component={ProvidersMarketPage} />
               <Route path='/dashboard/providers/add' Component={AddProviderPage} />
+              <Route path='/dashboard/providers/:id' Component={EditProviderPage} />
               <Route path='/dashboard/signals' Component={SignalsPage} />
               <Route path='/dashboard/trades' Component={TradesHistoryPage} />
               <Route path='/dashboard/trades/currents' Component={CurrentTradesPage} />
