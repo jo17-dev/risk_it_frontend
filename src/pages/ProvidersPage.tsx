@@ -1,4 +1,4 @@
-import { Button, IconButton, Stack } from "@mui/material";
+import { Button, IconButton, Stack, Typography } from "@mui/material";
 import SideBar from "../layouts/SideBar";
 import Header from "../layouts/auth/Header";
 import MainTitle from "../components/MainTitle";
@@ -13,8 +13,11 @@ import type { GridRowId } from "@mui/x-data-grid";
 import CustomisableModal from "../components/modals/CustomisableModal";
 import axios, { AxiosError, type AxiosResponse } from "axios";
 import { baseBackendUrl, endpointProviderList } from "../helpers/common";
+import { useNavigate, type NavigateFunction } from "react-router-dom";
 
 const ProvidersPage = ()=>{
+
+    const navigate: NavigateFunction = useNavigate();
 
     const [providers, setProviders] = useState<Provider[]>([]);
 
@@ -84,6 +87,22 @@ const ProvidersPage = ()=>{
             headerAlign: 'center'
         },
         {
+            field: "status",
+            headerName: "status",
+            minWidth:100,
+            flex: 1,
+            align: 'center',
+            headerAlign: 'center',
+            renderCell: (params)=>{
+                return <Typography 
+                    padding={'1rem'} 
+                    fontSize={'small'} 
+                    color={params.row.status =='connected' ? 'success' : 'error'} >
+                    {params.row.status} 
+                    </Typography>
+            }
+        },
+        {
             field: "createdAt",
             headerName: "Created At",
             minWidth:100,
@@ -135,18 +154,8 @@ const ProvidersPage = ()=>{
         }
     ];
 
-    const handleAddALine = ()=>{
-        setProviders([
-            {
-                id: ("56").toString(),
-                platformName: "telegram 56",
-                platform: "telegram",
-                status: "disconnected",
-                createdAt: new Date(),
-                updatedAt: new Date()
-            },
-            ...providers
-        ])
+    const handleNewProvider = ()=>{
+        navigate("/dashboard/providers/add");
     }
 
 
@@ -170,7 +179,7 @@ const ProvidersPage = ()=>{
                     <Button 
                         variant="contained" 
                         sx={styles.btn} 
-                        onClick={handleAddALine} 
+                        onClick={handleNewProvider} 
                         
                         >
                             <AddIcon />
