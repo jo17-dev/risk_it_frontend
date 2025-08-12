@@ -1,33 +1,71 @@
 import {useState } from "react";
-import type {TraderAgentPlatform } from "../helpers/types";
 import { Box, List, ListItem, ListItemText, Stack, Typography } from "@mui/material";
 import SideBar from "../layouts/SideBar";
 import Header from "../layouts/auth/Header";
 import MainTitle from "../components/MainTitle";
-import CreateSessionForm from "../components/modals/CreateSessionForm";
 import AddTradingAgentForm from "../components/forms/AddTradingAgentForm";
+import axios, { AxiosError, type AxiosResponse } from "axios";
+import { baseBackendUrl, endpointTradingAgent } from "../helpers/common";
+import type { CustomNotifType, CustomResponse } from "../helpers/types";
+import { StatusCode } from "../helpers/StatusCode";
+import Notification from "../components/Notification";
+import { useNavigate, type NavigateFunction } from "react-router-dom";
 
 const AddTradingAgentPage = ()=>{
 
-    const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+    const navigate:NavigateFunction = useNavigate();
 
+    // adding trading agent
+    const onAddTradingSubmit =  (datas: object)=>{
+        console.log("form - add trading agent submited ",datas);
+        
+        axios.post(baseBackendUrl + endpointTradingAgent, {
+            ...datas
+        })
+        .then((value: AxiosResponse<CustomResponse>)=>{
+            console.log("value ", value);
+            setNotifDatas({
+                content: "Your trading agent has been created !",
+                notifType: "success",
+                isDisplayed: true
+            });
+            navigate("/dashboard/trading_agents");
+        })
+        .catch((reason : AxiosError<CustomResponse>)=>{
+            setNotifDatas({
+                content: "Error: " + reason.response?.data.code.map(value=>StatusCode[value]).join('. ') ,
+                notifType: "error",
+                isDisplayed: true
+            });
+        })
+        .then(()=>{
+        });
+    }
 
-    const onAddProviderSubmit = (
-        {platform, platformName}:
+    const [notifDatas, setNotifDatas] = useState<
         {
-            platform: TraderAgentPlatform,
-            platformName: string
-        }
-    )=>{
-        console.log("form - add provider submited ", platform, platformName);
-        setIsModalOpen(true);
+            content: string, 
+            notifType: CustomNotifType, 
+            isDisplayed: boolean
+        }>({
+            content: "",
+            notifType: "success",
+            isDisplayed: false
+    });
+
+
+    // a hook-like function to open the toast
+    const setIsToastOpened = (value: boolean)=>{
+        setNotifDatas((prev)=>{
+            return {
+                ...prev,
+                isDisplayed: value
+            }
+        });
     }
+    
 
-
-    const onAddSessionSubmit = (params:any)=>{
-        console.log("form - creation session - submited ", params);
-    }
-
+    // styles
     const styles = {
         mainContentContainer: {
             width: "95%",
@@ -58,6 +96,7 @@ const AddTradingAgentPage = ()=>{
 
 
         return (
+        <>
         <Stack direction={"row"}>
             <SideBar />
             <Stack>
@@ -67,7 +106,7 @@ const AddTradingAgentPage = ()=>{
                     <Stack direction={"row"} marginTop={'2.6rem'} width={"fit-content"} spacing={15}>
                         <Box sx={{...styles.aside, marginInline: "auto", }}>
                             <Typography variant="h5" component={"h5"} sx={styles.textTitle} > Fill out this form to add a trading agent </Typography>
-                            <AddTradingAgentForm onSubmit={onAddProviderSubmit} />
+                            <AddTradingAgentForm onSubmit={onAddTradingSubmit} />
                         </Box>
                         <Stack sx={styles.aside} component={"aside"}>
                             <Typography variant="h5" component={"h5"} sx={styles.textTitle} > Important Notes </Typography>
@@ -100,14 +139,14 @@ const AddTradingAgentPage = ()=>{
                     </Stack>
                 </Stack>
             </Stack>
-            <CreateSessionForm 
-                open={isModalOpen} 
-                setOpen={setIsModalOpen}
-                onSubmit={onAddSessionSubmit}
-                onActionCanceled={()=>{}}
-            />
-
         </Stack>
+        <Notification 
+        content={notifDatas.content}
+        notifType={notifDatas.notifType}
+        isToastOpened={notifDatas.isDisplayed}
+        setIsToastOpened={setIsToastOpened}
+        />
+        </>
     )
     
 }

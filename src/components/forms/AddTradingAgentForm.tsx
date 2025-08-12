@@ -8,21 +8,21 @@ import { video_tutoHowToCreateKucoinApi } from "../../helpers/common";
 
 const AddTradingAgentForm = ( {onSubmit}: {
     onSubmit: (
-        {platform, platformName}:
-        {
-            platform:TraderAgentPlatform,
-            platformName:string,
-        }
+        datas :object
     )=>void
 } )=>{
+
+
+    // loadng state
+    const [loading, setLoading] = useState<boolean>(false);
 
     const [isSessionShowOffOpen, setIsSessionShowOffOpen] = useState<boolean>(false);
 
     const [platform, setPlatform] = useState<TraderAgentPlatform>("kucoin"); // the native platform of the trader agent
     const [platformName, setPlatformName] = useState<string>(""); // custom name of the platform
-    const [apiPublicKey, setApiPublicKey] = useState<string>(""); // api public key
-    const [apiPrivateKey, setApiPrivateKey] = useState<string>(""); // api private key
-    const [apiPassphraseKey, setApiPassphraseKey] = useState<string>(""); // api private key
+    const [apiPublicKey, setApiPublicKey] = useState<string | undefined>(""); // api public key
+    const [apiPrivateKey, setApiPrivateKey] = useState<string | undefined>(""); // api private key
+    const [apiPassphraseKey, setApiPassphraseKey] = useState<string | undefined>(""); // api private key
 
     const handleValueChange = (value:any, setter: React.SetStateAction<any>)=>{
         setter(value);
@@ -30,12 +30,24 @@ const AddTradingAgentForm = ( {onSubmit}: {
 
     const handleSubmit = (e:FormEvent<HTMLFormElement>)=>{
         e.preventDefault();
+
+        setLoading(true);
+
+        if(platform == "kucoin"){
+            onSubmit({
+                platform: platform,
+                name: platformName,
+                publicKey: apiPublicKey,
+                privateKey: apiPrivateKey,
+                passphrase: apiPassphraseKey
+            });
+
+            setLoading(false);
+        }else{
+            console.warn("platform not avliable");
+        }
         
-        onSubmit({
-            platform: platform,
-            platformName: platformName,
-        });
-        console.log("sumited form");
+        console.log("submited form");
     }
 
     // when we click on the "help logo/ button"
@@ -134,7 +146,7 @@ const AddTradingAgentForm = ( {onSubmit}: {
 
 
 
-                <Button sx={styles.btn} type="submit" variant="contained" >
+                <Button loading={loading} sx={styles.btn} type="submit" variant="contained" >
                     <SaveIcon />
                     Save 
                 </Button>

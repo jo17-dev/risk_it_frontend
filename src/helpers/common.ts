@@ -19,6 +19,7 @@ export const endpointProviderList = "/providers";
 export const endpointProviderAdd = "/providers"
 export const endpointTelegramSendCode = "/telegram/send-code";
 export const endpointTelegramCreateSession = "/telegram/verify-code";
+export const endpointTradingAgent = "/trading-agents";
 
 export const cookieNames = {
     user_datas: 'user_datas'

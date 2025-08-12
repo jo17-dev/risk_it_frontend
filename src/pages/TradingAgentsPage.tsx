@@ -3,8 +3,8 @@ import SideBar from "../layouts/SideBar";
 import Header from "../layouts/auth/Header";
 import MainTitle from "../components/MainTitle";
 import DataTable from "../components/DataTable";
-import type {TraderAgent } from "../helpers/types";
-import { useEffect, useState } from "react";
+import type {DataTableRef, PaginationModel, TraderAgent } from "../helpers/types";
+import { useEffect, useRef, useState } from "react";
 import type { GridColDef } from "@mui/x-data-grid/models/colDef";
 import AddIcon from '@mui/icons-material/Add';
 import type { GridRowId } from "@mui/x-data-grid";
@@ -12,6 +12,8 @@ import CustomisableModal from "../components/modals/CustomisableModal";
 import DeleteIcon from '@mui/icons-material/Delete';
 import ModeEditIcon from '@mui/icons-material/ModeEdit';
 import { Link } from "react-router-dom";
+import { baseBackendUrl, endpointTradingAgent } from "../helpers/common";
+import axios from "axios";
 
 const TradingAgentsPage = ()=>{
 
@@ -19,6 +21,7 @@ const TradingAgentsPage = ()=>{
 
     const [modalDatas, setModalsData] = useState<string | number | any>(undefined); // datas that will be passed to confirm / cancel hanlder function in modal
 
+    const dataTableRef = useRef<DataTableRef>(null);
 
     const [modalOpened, setModalOpened] = useState<boolean>(false); // modal opening state
 
@@ -43,6 +46,17 @@ const TradingAgentsPage = ()=>{
         setModalOpened(true);
     }
 
+
+    // traint agent fetcher
+    const fetchTradingAgents = (paginationModel: PaginationModel)=>{
+
+        return axios.get(baseBackendUrl + endpointTradingAgent, {
+            params: {
+                page: paginationModel.page,
+                pageSize: paginationModel.pageSize
+            }
+        })
+    }
     
 
 
@@ -209,7 +223,7 @@ const TradingAgentsPage = ()=>{
                                 add a Trading agent
                         </Button>
                     </Link>
-                    <DataTable rows={tradingAgents} cols={columns} />
+                    <DataTable fetchRows={fetchTradingAgents} rows={tradingAgents} cols={columns} ref={dataTableRef} />
                     <CustomisableModal datas={modalDatas} open={modalOpened} setOpen={setModalOpened}  onActionCanceled={()=>{}} onActionconfirmed={deleteTradingAgent} />
                 </Stack>
             </Stack>
