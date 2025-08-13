@@ -42,6 +42,7 @@ const DataTable = forwardRef<DataTableRef, DataTableProps>(({ rows, cols, fetchR
                     );
 
                     setMetadata(prev => value.data.datas?.metadata ? value.data.datas.metadata : prev);
+                    console.log("received stuff:: ", value.data);
                 })
                 .catch((reason: any) => {
                     console.error(reason?.response?.data);

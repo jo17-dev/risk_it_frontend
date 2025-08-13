@@ -78,10 +78,10 @@ const ProvidersPage = ()=>{
     }
         const onGeneralEditFailed = (datas: CustomResponse)=>{
             setNotifDatas({
-            content: "Sorry about that: " + datas.code.map(value=>StatusCode[value]).join('. ') ,
-            notifType: "error",
-            isDisplayed: true
-        });
+                content: "Sorry about that: " + datas.code.map(value=>StatusCode[value]).join('. ') ,
+                notifType: "error",
+                isDisplayed: true
+            });
     }
 
     const dataTableRef = useRef<DataTableRef>(null);

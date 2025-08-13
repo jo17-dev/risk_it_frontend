@@ -48,7 +48,7 @@ createRoot(document.getElementById('root')!).render(
               <Route path='/dashboard/trades/currents' Component={CurrentTradesPage} />
               <Route path='/dashboard/trading_agents' Component={TradingAgentsPage} />
               <Route path='/dashboard/trading_agents/add' Component={AddTradingAgentPage} />
-              <Route path='/dashboard/trading_agents/view' Component={TradingAgentViewPage} />
+              <Route path='/dashboard/trading_agents/:id' Component={TradingAgentViewPage} />
               <Route path='/dashboard/pricing' Component={PricingPage} />
               <Route path='/dashboard/contact' Component={ContactUsPage} />
               <Route path='/dashboard/live_help' Component={LiveHelpPage} />

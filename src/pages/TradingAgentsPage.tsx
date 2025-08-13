@@ -3,7 +3,7 @@ import SideBar from "../layouts/SideBar";
 import Header from "../layouts/auth/Header";
 import MainTitle from "../components/MainTitle";
 import DataTable from "../components/DataTable";
-import type {DataTableRef, PaginationModel, TraderAgent } from "../helpers/types";
+import type {CustomNotif, CustomNotifType, CustomResponse, DataTableRef, PaginationModel, TraderAgent } from "../helpers/types";
 import { useEffect, useRef, useState } from "react";
 import type { GridColDef } from "@mui/x-data-grid/models/colDef";
 import AddIcon from '@mui/icons-material/Add';
@@ -13,7 +13,8 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import ModeEditIcon from '@mui/icons-material/ModeEdit';
 import { Link } from "react-router-dom";
 import { baseBackendUrl, endpointTradingAgent } from "../helpers/common";
-import axios from "axios";
+import axios, { AxiosError, type AxiosResponse } from "axios";
+import Notification from "../components/Notification";
 
 const TradingAgentsPage = ()=>{
 
@@ -24,24 +25,48 @@ const TradingAgentsPage = ()=>{
     const dataTableRef = useRef<DataTableRef>(null);
 
     const [modalOpened, setModalOpened] = useState<boolean>(false); // modal opening state
+    
+    // notifications datas manager
+    const [notifDatas, setNotifDatas] = useState<CustomNotif>({
+            content: "",
+            notifType: "success",
+            isDisplayed: false
+        });
 
     const deleteTradingAgent = (id:string)=>{
-        setTradingAgents(()=>{
-            return tradingAgents.filter(
-                (value)=> value.id != id
-            )
+
+        console.log("removed trading agent::", id);
+        axios.delete(baseBackendUrl + endpointTradingAgent, {
+            params: {
+                id: id
+            }
+        })
+        .then((value: AxiosResponse<CustomResponse>)=>{
+            dataTableRef.current?.refresh();
+            console.log("operarion reusssie", value.data);
+        })
+        .catch((reason: AxiosError<CustomResponse>)=>{
+        console.error(reason.request);
+        console.log(" echec de l'operation ")
+        })
+        .finally(()=>{
+
         });
-        console.log("removed subscription::", id);
+
+    }
+
+    // a hook-like function to open the toast
+    const setIsToastOpened = (value: boolean)=>{
+        setNotifDatas((prev)=>{
+            return {
+                ...prev,
+                isDisplayed: value
+            }
+        });
     }
 
     const handleDeleteTradingAgent = (id: GridRowId )=>{ // delete btn handler (in the page)
         console.log("trying to delete item from subs: ", id);
-        setModalsData(id.toString());
-        setModalOpened(true);
-    }
-
-    const handleAddSubscription = (id: GridRowId)=>{ // edit but handleer (in the page)
-        console.log("trying to subs to item wanted here ", id)
         setModalsData(id.toString());
         setModalOpened(true);
     }
@@ -148,9 +173,8 @@ const TradingAgentsPage = ()=>{
                     <Stack direction={'row'} spacing={2} justifyContent={'center'}>
 
                 
-                        <Link to={'/dashboard/trading_agents/view'}>
+                        <Link to={'/dashboard/trading_agents/'+id}>
                             <IconButton title="Edit this trading agent" onClick={ ()=>{
-                                handleAddSubscription(id)
                             } }>
                                 <ModeEditIcon color="primary" />
                             </IconButton>
@@ -207,6 +231,7 @@ const TradingAgentsPage = ()=>{
     }
     
     return (
+        <>
         <Stack direction={"row"}>
             <SideBar />
             <Stack>
@@ -228,6 +253,13 @@ const TradingAgentsPage = ()=>{
                 </Stack>
             </Stack>
         </Stack>
+        <Notification 
+            content={notifDatas.content}
+            notifType={notifDatas.notifType}
+            isToastOpened={notifDatas.isDisplayed}
+            setIsToastOpened={setIsToastOpened}
+        />
+        </>
     )
 }
 

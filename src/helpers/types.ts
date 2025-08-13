@@ -122,6 +122,15 @@ export type PaginationMetaData = {
 
 export type CustomNotifType = "error" | "success";
 
+/**
+ * custom notification
+ */
+export type CustomNotif = {
+    content:string,
+    notifType: CustomNotifType,
+    isDisplayed: boolean
+}
+
 
 // ref stuffs fot datatables
 export interface DataTableRef {
