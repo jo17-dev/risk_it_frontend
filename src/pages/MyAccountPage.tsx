@@ -12,6 +12,12 @@ import CustomisableModal from "../components/modals/CustomisableModal";
 import Snackbar from '@mui/material/Snackbar';
 import CustomEditableTableRow from "../components/CustomEditableTableRow";
 import authCheck from "../helpers/authCheck";
+import axios, { type AxiosError} from "axios";
+import { baseBackendUrl, cookieNames, endpointUpdateUser, enpointSendOtp } from "../helpers/common";
+import type { CustomResponse, Insight } from "../helpers/types";
+import { StatusCode } from "../helpers/StatusCode";
+import {getCookie, updateCookie } from "../helpers/cookieManagement";
+import VerifyEmailForm from "../components/forms/VerifyEmailForm";
 
 const MyAccountPage = ()=>{
 
@@ -19,9 +25,13 @@ const MyAccountPage = ()=>{
     const {user, setUser} = useContext(UserAuthContext);
     const [modalOpen, setModalOpen] = useState<boolean>(false);
     const [isToastOpened, setIsToastOpen] = useState<boolean>(false);
+    const [isUpdateToastOpened, setIsUpdateToastOpened] = useState<boolean>(false);
+    const [updateError, setUpdateError] = useState<string[] | undefined>(undefined);
+    const [isVerifyEmailFormOpened, setIsverifyEmailFormOpened] = useState<boolean>(false);
+    const [newEmail, setNewEmail] = useState<string | undefined>(undefined);
 
     const navigate:NavigateFunction = useNavigate();
-    const [insights, setInsights] = useState({
+    const [insights, setInsights] = useState<Insight> ({
         percentageAmmountPerTrade: 10,
         activeProvidersNber: 2,
         totalProvidersNber: 3,
@@ -47,9 +57,23 @@ const MyAccountPage = ()=>{
         setIsToastOpen(false);
     }
 
+    const handleUpdateToastClose = ()=>{
+        setIsUpdateToastOpened(false);
+        setTimeout(()=>{
+            setUpdateError(undefined);
+        }, 1000);
+    }
+
     const changePassword = ()=>{
         setIsToastOpen(true);
         console.log("changing password");
+        setIsverifyEmailFormOpened(true);
+    }
+
+    const sendVerificationEmail = ()=>{
+        return axios.post(baseBackendUrl + enpointSendOtp, {
+            email: newEmail
+        });
     }
 
     const changeFullName=(newData:string)=>{
@@ -57,24 +81,118 @@ const MyAccountPage = ()=>{
         console.log("new data::: ", newData);
 
         if(user){
-            setUser({
-                ...user,
-                fullName: newData
-            });
+
+            axios.patch(baseBackendUrl + endpointUpdateUser, {
+                fullname: newData
+            })
+            .then(()=>{
+                updateCookie(cookieNames.user_datas, 'fullname', newData);
+                setUser({
+                    ...user,
+                    fullName: newData
+                });
+                setIsUpdateToastOpened(true);
+            })
+            .catch((reason: AxiosError<CustomResponse>)=>{
+                console.error(reason);
+                console.log(reason.response?.data);
+                setUpdateError(
+                    reason.response?.data.code.map(
+                        (value) => StatusCode[value]
+                    )
+                );
+
+                setIsUpdateToastOpened(true);
+
+            })
         }
     }
 
-    const changeEmail=()=>{
-        console.log("changin username");
+    // used to retreive the temp email that could be the new one
+    const pre_changeEmail=(newData:string)=>{
+        console.log("changing email...", newData);
+        setNewEmail(newData);
+        setIsverifyEmailFormOpened(true);
     }
 
-    const changerPercentageOfAmmountPerTrade = ()=>{
-        console.log("changing % of ammount per trades");
+    // actually make a request to change the email.. 
+    const changeEmail = ()=>{
+        axios.patch(baseBackendUrl + endpointUpdateUser, {
+            email: newEmail
+        })
+        .then(()=>{
+            if(user){
+                updateCookie(cookieNames.user_datas, 'email', newEmail);
+                setUser({
+                    ...user,
+                    email: newEmail as string // yep.. forcé qu'il y ai un email ici hahahaha
+                });
+                setIsUpdateToastOpened(true);
+            }
+
+        })
+        .catch((reason: AxiosError<CustomResponse>)=>{
+            console.error(reason);
+            console.log(reason.response?.data);
+            setUpdateError(
+                reason.response?.data.code.map(
+                    (value) => StatusCode[value]
+                )
+            );
+
+            setIsUpdateToastOpened(true);
+        })
+    }
+
+    const changerPercentageOfAmmountPerTrade = (newData:number)=>{
+        // we first do some checks seeing that it's what we want
+        if(newData <0 || newData >= 100){
+            setUpdateError(["The number is supposed to be from 0 to 99"]);
+        }else if(!newData){
+            setUpdateError(["It supposed to be a number"]);
+
+        }else{// what
+            axios.patch(baseBackendUrl + endpointUpdateUser, {
+                percentageAmmountPerTrade: newData
+            })
+            .then(()=>{
+                if(user){
+                    updateCookie(cookieNames.user_datas, 'percentageAmmountPerTrade', newData);
+
+                    setInsights({
+                        ...insights,
+                        percentageAmmountPerTrade: newData
+                    })
+
+                    setIsUpdateToastOpened(true);
+                }
+            })
+            .catch((reason: AxiosError<CustomResponse>)=>{
+                console.error(reason);
+                console.log(reason.response?.data);
+                setUpdateError(
+                    reason.response?.data.code.map(
+                        (value) => StatusCode[value]
+                    )
+                );
+
+                setIsUpdateToastOpened(true);
+            })
+        }
+        setIsUpdateToastOpened(true);
+        console.log("changing % of ammount per trades", newData);
     }
 
     useEffect(()=>{
         const user = authCheck();
         user ? setUser(user) : navigate("/log-in");
+        return;
+
+        // temporary code
+        setInsights({
+            ...insights,
+            percentageAmmountPerTrade: JSON.parse(getCookie(cookieNames.user_datas) as string)?.percentageAmmountPerTrade
+        })
         
     }, [])
     
@@ -121,7 +239,7 @@ const MyAccountPage = ()=>{
                                         cellStyle={styles.tableCell}
                                         dataCellContent= {user?.email || "Not found"}
                                         titleCellContent="Email"
-                                        onSaveDatas={changeEmail}
+                                        onSaveDatas={pre_changeEmail}
                                     />
                                     <CustomEditableTableRow
                                         cellStyle={styles.tableCell}
@@ -209,7 +327,6 @@ const MyAccountPage = ()=>{
                 </Stack>
             </Stack>
         </Stack>
-        <Typography> Ok ok </Typography>
         <CustomisableModal 
          open={modalOpen} 
          datas={null}
@@ -232,9 +349,35 @@ const MyAccountPage = ()=>{
                 sx={{ width: '100%' }}
             >
                 <Typography>
-                    An email has been sent to your 
-                    email Address for instructions to update password
+                    Your email has been sucessfully validated
                 </Typography>
+            </Alert>
+        </Snackbar>
+        <VerifyEmailForm 
+            open={isVerifyEmailFormOpened}
+            setOpen={setIsverifyEmailFormOpened}
+            onActionCanceled={()=>{}}
+            onSubmit={sendVerificationEmail}
+            onEmailConfirmed={changeEmail}    
+        />
+        <Snackbar
+            open={isUpdateToastOpened}
+            autoHideDuration={3000}
+            sx={{marginTop: '4rem'}}
+            color={updateError ? "error" : "success"}
+            anchorOrigin={{vertical: 'top', horizontal: 'right'}}
+            onClose={handleUpdateToastClose}
+
+        >
+        <Alert
+            onClose={handleUpdateToastClose}
+            severity={ updateError ? "error" : "success"}
+            variant="filled"
+            sx={{ width: '100%' }}
+        >
+        <Typography>
+            {updateError ? "The account wasn't updated. "+updateError.join(' ') : "You successfuly updated your account !" }
+        </Typography>
             </Alert>
         </Snackbar>
         </>

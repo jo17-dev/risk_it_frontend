@@ -24,6 +24,7 @@ import AddTradingAgentPage from './pages/AddTradingAgentPage'
 import TradingAgentsPage from './pages/TradingAgentsPage'
 import TradingAgentViewPage from './pages/TradingAgentViewPage'
 import axios from 'axios'
+import EditProviderPage from './pages/EditProviderPage'
 
 axios.defaults.withCredentials = true;
 
@@ -41,17 +42,20 @@ createRoot(document.getElementById('root')!).render(
               <Route path='/dashboard/providers' Component={ProvidersPage} />
               <Route path='/dashboard/providers/market' Component={ProvidersMarketPage} />
               <Route path='/dashboard/providers/add' Component={AddProviderPage} />
+              <Route path='/dashboard/providers/:id' Component={EditProviderPage} />
               <Route path='/dashboard/signals' Component={SignalsPage} />
               <Route path='/dashboard/trades' Component={TradesHistoryPage} />
               <Route path='/dashboard/trades/currents' Component={CurrentTradesPage} />
               <Route path='/dashboard/trading_agents' Component={TradingAgentsPage} />
               <Route path='/dashboard/trading_agents/add' Component={AddTradingAgentPage} />
-              <Route path='/dashboard/trading_agents/view' Component={TradingAgentViewPage} />
+              <Route path='/dashboard/trading_agents/:id' Component={TradingAgentViewPage} />
               <Route path='/dashboard/pricing' Component={PricingPage} />
               <Route path='/dashboard/contact' Component={ContactUsPage} />
               <Route path='/dashboard/live_help' Component={LiveHelpPage} />
               <Route path='/dashboard/faq' Component={FAQPage} />
               <Route path='/dashboard/my_account' Component={MyAccountPage} />
+              <Route path='/500' Component={Error500Page} />
+              <Route path='/401' Component={Error401Page} />
               <Route path='*' Component={Error404Page} />
             </Routes>
           </BrowserRouter>

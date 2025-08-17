@@ -2,22 +2,29 @@ import { Box, Button, FormControl, FormLabel, Modal, Stack, TextField, Typograph
 import SendIcon from '@mui/icons-material/Send';
 import ClearIcon from '@mui/icons-material/Clear';
 import { useState, type FormEvent } from "react";
+import axios, { AxiosError, type AxiosResponse } from "axios";
+import { baseBackendUrl, endpointTelegramCreateSession, endpointTelegramSendCode } from "../../helpers/common";
+import type { CustomResponse } from "../../helpers/types";
+
 
 // custom modal who do wether action you want by passing functions and datas to be used by those functions.
 const CreateSessionForm = (
-    {open, setOpen, onSubmit, onActionCanceled, datas=undefined}
+    {open, setOpen, onActionCanceled, onRequestFailed=()=>{}, onRequestSucced=()=>{} ,datas=undefined}
     :{
         open: boolean, // the current openState
         datas?: any, // the datas that will be used into the choice handlers
         setOpen: React.Dispatch<React.SetStateAction<boolean>>,
-        onSubmit: (params:any)=>void, // confirm handler
-        onActionCanceled: (params:any)=>void // cancel handler
+        onActionCanceled: (params:any)=>void // cancel handler,
+        onRequestFailed?: (datas: CustomResponse)=>void
+        onRequestSucced?: (datas: CustomResponse)=>void
     }
 )=>{
 
     const [phoneNumber, setPhoneNumber] = useState("");
 
     const [authDigits, setAuthDigits] = useState("");
+    const [phoneCodeHash, setPhoneCodeHash] = useState<string>("");
+
 
     const [isAuthDigitInputDisplayed, setIsAuthDigitInputDisplayed] = useState<boolean>(false);
 
@@ -30,17 +37,43 @@ const CreateSessionForm = (
         e.preventDefault();
         console.log("confirmed");
 
-        onSubmit({
-            phoneNumber: phoneNumber,
-            authDigits: authDigits
-        });
-
         // we gonna check if the backend response is good ( have found the account by his number )
         // before displaying the auth digits input or others
         if(isAuthDigitInputDisplayed == false){
-            setIsAuthDigitInputDisplayed(true);
+            axios.post(baseBackendUrl+ endpointTelegramSendCode, {
+                phoneNumber: phoneNumber
+            })
+            .then((value: AxiosResponse<CustomResponse>)=>{
+                console.log("the phone number was sent");
+                console.error(value.data.datas);
+                setIsAuthDigitInputDisplayed(true);
+                setPhoneCodeHash(value.data.datas.phoneCodeHash || "");
+            })
+            .catch((reason: AxiosError<CustomResponse>)=>{
+                console.log("not session init not worked");
+                reason.response?.data && onRequestFailed(reason.response?.data);
+                console.error(reason);
+            })
         }else{
+            axios.post(baseBackendUrl+ endpointTelegramCreateSession, {
+                phoneCodeHash: phoneCodeHash
+            })
+            .then((value: AxiosResponse<CustomResponse>)=>{
+                console.log("the phone number was sent");
+                console.error(value.data.datas);
+                setIsAuthDigitInputDisplayed(true);
+
+                onRequestSucced(value.data);
+
+            })
+            .catch((reason: AxiosError<CustomResponse>)=>{
+                console.log("not session init not worked");
+                reason.response?.data && onRequestFailed(reason.response?.data);
+                console.error(reason);
+            });
+
             setOpen(false);
+
         }
     }
 
@@ -82,6 +115,7 @@ const CreateSessionForm = (
     }
 
     return (
+        <>
         <Modal
             open={open}
             onClose={()=>{handleCancelAction}}
@@ -117,6 +151,7 @@ const CreateSessionForm = (
             </Box>
 
         </Modal>
+        </>
     )
 }
 

@@ -14,8 +14,8 @@ import { UserAuthContext } from "../../contexts/UserAuthContext";
 const LogginForm = ()=>{
 
 
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
+    const [email, setEmail] = useState("procompter1@gmail.com");
+    const [password, setPassword] = useState("yesOrno#1");
     const [showPasswords, setshowPasswords] = useState(false);
 
     const {setUser} = useContext(UserAuthContext);

@@ -204,6 +204,7 @@ const SignUpForm = ()=>{
          onSubmit={handleEmailVerifcationSubmit}
          open={isCodeVerificationModalOpened}
          setOpen={setIsCodeVerificationModalOpened}
+         navigateNextTo='/dashboard/my_account'
         />
         </>
     )

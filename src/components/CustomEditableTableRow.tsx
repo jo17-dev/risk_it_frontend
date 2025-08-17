@@ -51,6 +51,7 @@ const CustomEditableTableRow : React.FC<CustomTableRowProps> = ({
                     <TextField 
                      size="small"
                      fullWidth ={true}
+                     type={typeof dataCellContent}
                      value={tmpDatas} 
                      onChange={(e)=>setTmpDatas(e.target.value)} 
                      placeholder="new content here" 

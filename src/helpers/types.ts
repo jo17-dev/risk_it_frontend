@@ -55,6 +55,7 @@ export type ProviderPlatForm = "telegram" | "instagram" | undefined
 
 export type PrincingPlan = "beta" | "standard" | "vip"
 export type PricingPlanItem = {
+    _id:string,
     name: string;
     description: string; 
     price: string; 
@@ -93,3 +94,45 @@ export type TraderAgent = {
 }
 
 export type CustomResponse = {code: string[], datas: any}
+
+export type Insight = {
+            percentageAmmountPerTrade: number,
+            activeProvidersNber: number,
+            totalProvidersNber: number,
+            personalProvidersNber: number,
+            activeTradersAgentNumber: number,
+            totalTradersAgentNumber: number,
+            totalAmmountTraded: number,
+            totalBenefice: number,
+            usageItem: " 4 months (52 weeks)",
+            // ************************************** VAS FALLOIR REFACTORISER POUR AVOIR CURENTPLAN GLOBALEMENT AFIN DE L'UTILISER
+            currentPlan?: PricingPlanItem
+}
+
+// pagination model for datastables  e
+export type PaginationModel = {
+    page: number,
+    pageSize: number
+};
+
+// Pagination MetaDatas for datatables  like total rows in db
+export type PaginationMetaData = {
+    totalRows: number
+}
+
+export type CustomNotifType = "error" | "success";
+
+/**
+ * custom notification
+ */
+export type CustomNotif = {
+    content:string,
+    notifType: CustomNotifType,
+    isDisplayed: boolean
+}
+
+
+// ref stuffs fot datatables
+export interface DataTableRef {
+  refresh: () => void;
+}
