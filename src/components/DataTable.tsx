@@ -19,7 +19,7 @@ const DataTable = forwardRef<DataTableRef, DataTableProps>(({ rows, cols, fetchR
         pageSize: 10
     });
 
-    const [paginationMode, setPaginationMode] = useState<'client' | 'server'>(
+    const [paginationMode] = useState<'client' | 'server'>(
         typeof fetchRows === 'undefined' ? 'client' : 'server'
     );
 

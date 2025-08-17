@@ -44,8 +44,7 @@ const TradingAgentViewPage = ()=>{
 
     const [tradingAgent, setTradingAgent] = useState<TraderAgent | undefined>(undefined);
 
-    useEffect(()=>{
-
+    const retreiveTradingAgent = ()=>{
         const tradingAgentId = params.id;
 
         console.log("view trading agent no", tradingAgentId);
@@ -76,7 +75,13 @@ const TradingAgentViewPage = ()=>{
         }else{
             navigate('/404');
         }
+
+    }
+
+    useEffect(()=>{
+        retreiveTradingAgent();
     }, []);
+
 
 
     const updateTradingAgent = (body:object)=>{
@@ -93,22 +98,7 @@ const TradingAgentViewPage = ()=>{
                 isDisplayed: true
             });
 
-            try {
-                setTradingAgent((prev)=>{
-
-                    const result = {
-                        ...prev,
-                        ...body,
-                        publicKey: undefined,
-                        privateKey: undefined,
-                        passphrase: undefined
-                    } as TraderAgent;
-
-                    return result;
-                });
-            } catch (error) {
-                console.warn('lack of frontend fluency');   
-            }
+            retreiveTradingAgent();
         })
         .catch((reason:AxiosError<CustomResponse>)=>{
             setNotifDatas({

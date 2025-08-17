@@ -46,6 +46,14 @@ const SideBar = ()=>{
         <Stack spacing={5} sx={styles.mainContainer}>
             <img src={whiteCompleteLogoPath} style={styles.mainLogo} />
             <List>
+                <ListItem disablePadding >
+                    <SideBarItem title="Overlook your automated trading workflow here" to="/dashboard">
+                        <ListItemIcon >
+                            <InsightsIcon />
+                        </ListItemIcon>
+                        <ListItemText primary="Dashboard" />
+                    </SideBarItem>
+                </ListItem>
                 <ListItem disablePadding>
                     <ListItemButton onClick={()=>{setCopyTradesOpen(!copyTradesOpen)}}>
                         <ListItemIcon>

@@ -3,7 +3,7 @@ import SideBar from "../layouts/SideBar";
 import Header from "../layouts/auth/Header";
 import MainTitle from "../components/MainTitle";
 import DataTable from "../components/DataTable";
-import type {CustomNotif, CustomNotifType, CustomResponse, DataTableRef, PaginationModel, TraderAgent } from "../helpers/types";
+import type {CustomNotif, CustomResponse, DataTableRef, PaginationModel, TraderAgent } from "../helpers/types";
 import { useEffect, useRef, useState } from "react";
 import type { GridColDef } from "@mui/x-data-grid/models/colDef";
 import AddIcon from '@mui/icons-material/Add';

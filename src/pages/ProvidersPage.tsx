@@ -24,7 +24,7 @@ const ProvidersPage = ()=>{
 
     const navigate: NavigateFunction = useNavigate();
 
-    const [providers, setProviders] = useState<Provider[]>([]);
+    const [providers] = useState<Provider[]>([]);
 
     const [modalDatas, setModalsData] = useState<string | number | any>(undefined); // datas that will be passed to confirm / cancel hanlder function in modal
 
@@ -57,7 +57,7 @@ const ProvidersPage = ()=>{
     }
 
     // the the session creation suceed
-    const onCreateSessionSucceed = (datas: CustomResponse)=>{
+    const onCreateSessionSucceed = ()=>{
         setNotifDatas({
             content: "The session has been created !",
             notifType: "success",
@@ -67,7 +67,7 @@ const ProvidersPage = ()=>{
     }
 
     // when editiion is sucessfull
-    const onGeneralEditSucceed = (datas: CustomResponse)=>{
+    const onGeneralEditSucceed = ()=>{
         console.log("edit succeed");
         setNotifDatas({
             content: "Successfully updated",
