@@ -1,4 +1,4 @@
-import {Box, colors, Stack, Typography, useTheme} from "@mui/material";
+import {Box, Stack, useTheme} from "@mui/material";
 import Header from "../layouts/auth/Header";
 import SideBar from "../layouts/SideBar";
 import MainTitle from "../components/MainTitle";
@@ -31,6 +31,8 @@ const DashboardPage = ()=>{
     const [tradingWorkflow, setTradingWorkflow] = useState<TradingWorkflow>([]);
 
     const [nodes, setNodes] = useState<IconNodeType[]>([]);
+
+    const [edges, setEdges] = useState<any>(undefined);
 
 
 
@@ -88,26 +90,42 @@ const DashboardPage = ()=>{
         })
     } 
 
+    // adding & positionning nodes on the flow
 
     const parseWorkflowtoNodes = (tradingWorkflow: TradingWorkflowLink[])=>{
+
+        const xGap = 500; // gap on xdirection
+        const yGap = 80; // gap on y direction
+
+        const positionTradingAgent = {
+            x: xGap,
+            y: -1 * yGap
+        }
+
+        const positionProvider = {
+            x: Math.random()* 20,
+            y: (-1*tradingWorkflow.length * yGap)/2
+        }
+
         tradingWorkflow.forEach((item: TradingWorkflowLink)=>{
             const tradinAgent = item.tradingAgent;
             const provider = item.provider;
             // console.log("parsing provider", provider);
             if(tradinAgent != null){
                 setNodes((prev)=>{
+                    positionTradingAgent.y = positionTradingAgent.y + yGap;
                     return [
                         ...prev,
                         {
                             id: tradinAgent.id,
                             position: {
-                                x: Math.random()* 600,
-                                y: Math.random()* 600,
+                                x: positionTradingAgent.x,
+                                y: positionTradingAgent.y,
                             },
                             data: {
                                 header: tradinAgent.name,
                                 icon: getIconFromNatvicePlatform(tradinAgent.platform),
-                                footer: "status: "+tradinAgent.status
+                                footer: "Trading agent "+tradinAgent.status
                             },
                             type: 'iconNode'
                         }
@@ -117,18 +135,19 @@ const DashboardPage = ()=>{
 
             if(provider != null){
                 setNodes((prev)=>{
+                    positionProvider.y = positionProvider.y + yGap;
                     return [
                         ...prev,
                         {
                             id: provider.id,
                             position: {
-                                x: Math.random()* 600,
-                                y: Math.random()* 600,
+                                x: positionProvider.x,
+                                y: positionProvider.y,
                             },
                             data: {
                                 header: provider.platformName,
                                 icon: getIconFromNatvicePlatform(provider.platform),
-                                footer: "status: "+provider.status
+                                footer: "Provider - "+provider.status
                             },
                             type: 'iconNode'
                         }
