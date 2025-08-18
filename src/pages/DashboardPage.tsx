@@ -1,13 +1,27 @@
-import {Stack, Typography} from "@mui/material";
+import {Box, colors, Stack, Typography, useTheme} from "@mui/material";
 import Header from "../layouts/auth/Header";
 import SideBar from "../layouts/SideBar";
 import MainTitle from "../components/MainTitle";
 import { useEffect, useState} from "react";
 import axios, { AxiosError, type AxiosResponse } from "axios";
 import { baseBackendUrl, endpointFlow } from "../helpers/common";
-import { type TradingWorkflow, type CustomResponse, type TradingWorkflowLink, type TraderAgent, type Provider } from "../helpers/types";
+import { type TradingWorkflow, type CustomResponse, type TradingWorkflowLink, type TraderAgent, type Provider, type IconNodeType } from "../helpers/types";
 import { useNavigate, type NavigateFunction } from "react-router-dom";
+import { ReactFlow, Background, Controls } from '@xyflow/react';
+import '@xyflow/react/dist/style.css';
+import { Settings } from "@mui/icons-material";
+import IconNode from "../components/workflow/IconNode";
+import getIconFromNatvicePlatform from "../helpers/getIconLinkFromNativePlatform";
+
+
+// Ajoutez cette constante avant le composant DashboardPage
+const nodeTypes = {
+  iconNode: IconNode,
+};
+
 const DashboardPage = ()=>{
+
+    const currentTheme = useTheme();
 
 
     const navigate: NavigateFunction = useNavigate();
@@ -17,13 +31,19 @@ const DashboardPage = ()=>{
     // whole workflow 
     const [tradingWorkflow, setTradingWorkflow] = useState<TradingWorkflow>([]);
 
-    // whole styles
-    const styles = {
-        mainContentContainer: {
-            width: "95%",
-            marginInline: "auto"
+    const [nodes, setNodes] = useState<IconNodeType[]>([
+        {
+            id: '1',
+            position: { x: 0, y: 0 },
+            data: { 
+                header: 'Mon Nœud', 
+                icon: "https://assets.staticimg.com/cms/media/3gfl2DgVUqjJ8FnkC7QxhvPmXmPgpt42FrAqklVMr.png",
+                footer: 'Status: Actif' 
+            },
+            type: 'iconNode'
         }
-    }
+    ]);
+
 
 
     const fetchFlow = ()=>{
@@ -35,7 +55,7 @@ const DashboardPage = ()=>{
                 const result:TradingWorkflowLink[] = [];
 
                 value.data.datas?.list.forEach((listItem: {provider: any, tradingAgents: any[]})=>{
-                    console.log("-- iteration..");
+                    // console.log("-- iteration..");
                     if(listItem.tradingAgents.length > 0){
                         result.push(
                             ...listItem.tradingAgents?.map((linkItem: any)=>{
@@ -61,23 +81,68 @@ const DashboardPage = ()=>{
                     }
                 });
 
-                console.log(result);
+                parseWorkflowtoNodes(result);
+                // console.log(result);
                 return result;
+
             });
         })
         .catch((reason: AxiosError<CustomResponse>)=>{
             console.error(reason);
             navigate("/500");
+            return;
         })
         .finally(()=>{
             setLoading(false);
         })
     } 
 
+
+    const parseWorkflowtoNodes = (tradingWorkflow: TradingWorkflowLink[])=>{
+        tradingWorkflow.forEach((item: TradingWorkflowLink)=>{
+            const tradinAgent = item.tradingAgent;
+            console.log("parsing ", tradinAgent);
+            if(tradinAgent != null){
+                setNodes([
+                    ...nodes,
+                    {
+                        id: tradinAgent.id,
+                        position: {
+                            x: Math.random()* 400,
+                            y: Math.random()* 400,
+                        },
+                        data: {
+                            header: tradinAgent.name,
+                            icon: getIconFromNatvicePlatform(tradinAgent.platform),
+                            footer: "status: "+tradinAgent.status
+                        },
+                        type: 'iconNode'
+                    }
+                ])
+            }
+        })
+    }
+
     useEffect(()=>{
         fetchFlow();
-    }, [])
-    
+    }, []);
+
+
+    // whole styles
+    const styles = {
+        mainContentContainer: {
+            width: "95%",
+            marginInline: "auto"
+        },
+        chartSpace: {
+            width: "100%",
+            height: "80vh",
+        },
+        chartControl: {
+            color: currentTheme.palette.primary.main
+        }
+    }
+
 
     return(
         <Stack direction={"row"}>
@@ -86,8 +151,12 @@ const DashboardPage = ()=>{
                 <Header />
                 <Stack sx={styles.mainContentContainer} >
                     <MainTitle content="Dashboard page" />
-                    <Typography> DOnnées recup:: </Typography>
-                    <Typography> donées {tradingWorkflow?.length || "Not good buddy"} </Typography>
+                    <Box sx={styles.chartSpace} >
+                        <ReactFlow nodes={nodes} nodeTypes={nodeTypes} >
+                            <Background />
+                            <Controls style={styles.chartControl} />
+                        </ReactFlow>
+                    </Box>
                 </Stack>
             </Stack>
         </Stack>

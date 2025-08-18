@@ -1,5 +1,7 @@
 // this the file for all customised types
 
+import type { ReactElement } from "react";
+import { type Node } from '@xyflow/react';
 export type NestedTable<T> = { [key: string]: { [key:string] : T } };
 
 
@@ -141,3 +143,29 @@ export interface DataTableRef {
 export type TradingWorkflowLink = {provider: Provider | null, tradingAgent: TraderAgent | null}
 
 export type TradingWorkflow = TradingWorkflowLink[];
+
+// export type IconNodeDatas = {
+//   header: string,
+//   icon: string, // link to icon
+//   footer: string,
+// }
+
+// export type IconNodeType = {
+//     id:string,
+//     position: {x:number, y: number},
+//     data: IconNodeDatas,
+//     type?: string
+
+// }
+
+
+export type IconNodeDatas = {
+  header: string;
+  icon: string;
+  footer: string;
+};
+
+// extention du type Node de React Flow
+export type IconNodeType = Node<IconNodeDatas> & {
+  type: 'iconNode'; // Rend le champ type obligatoire et spécifique
+};
