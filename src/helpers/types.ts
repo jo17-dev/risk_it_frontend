@@ -136,3 +136,8 @@ export type CustomNotif = {
 export interface DataTableRef {
   refresh: () => void;
 }
+
+// NB: les données reçcues via api vont être mappé comme suit::
+export type TradingWorkflowLink = {provider: Provider | null, tradingAgent: TraderAgent | null}
+
+export type TradingWorkflow = TradingWorkflowLink[];

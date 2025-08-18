@@ -21,6 +21,8 @@ export const endpointTelegramSendCode = "/telegram/send-code";
 export const endpointTelegramCreateSession = "/telegram/verify-code";
 export const endpointTradingAgent = "/trading-agents";
 
+export const endpointFlow = "/trading-flow";
+
 export const cookieNames = {
     user_datas: 'user_datas'
 }
