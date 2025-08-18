@@ -1,4 +1,3 @@
-// components/IconNode.tsx
 import { useTheme } from "@mui/material";
 import { Handle, Position, type NodeProps } from '@xyflow/react';
 
@@ -12,7 +11,7 @@ const IconNode = (props: NodeProps<IconNodeType>) => {
   return (
     <div 
       style={{
-        border: `2px solid ${selected ? theme.palette.primary.main : '#eee'}`,
+        border: `1px solid ${selected ? theme.palette.primary.main : '#eee'}`,
         borderRadius: '10px',
         padding: '10px',
         backgroundColor: theme.palette.background.paper,

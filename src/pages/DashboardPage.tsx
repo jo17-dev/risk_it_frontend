@@ -2,14 +2,13 @@ import {Box, colors, Stack, Typography, useTheme} from "@mui/material";
 import Header from "../layouts/auth/Header";
 import SideBar from "../layouts/SideBar";
 import MainTitle from "../components/MainTitle";
-import { useEffect, useState} from "react";
+import { useCallback, useEffect, useState} from "react";
 import axios, { AxiosError, type AxiosResponse } from "axios";
 import { baseBackendUrl, endpointFlow } from "../helpers/common";
 import { type TradingWorkflow, type CustomResponse, type TradingWorkflowLink, type TraderAgent, type Provider, type IconNodeType } from "../helpers/types";
 import { useNavigate, type NavigateFunction } from "react-router-dom";
-import { ReactFlow, Background, Controls } from '@xyflow/react';
+import { ReactFlow, Background, Controls, applyNodeChanges } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
-import { Settings } from "@mui/icons-material";
 import IconNode from "../components/workflow/IconNode";
 import getIconFromNatvicePlatform from "../helpers/getIconLinkFromNativePlatform";
 
@@ -31,18 +30,7 @@ const DashboardPage = ()=>{
     // whole workflow 
     const [tradingWorkflow, setTradingWorkflow] = useState<TradingWorkflow>([]);
 
-    const [nodes, setNodes] = useState<IconNodeType[]>([
-        {
-            id: '1',
-            position: { x: 0, y: 0 },
-            data: { 
-                header: 'Mon Nœud', 
-                icon: "https://assets.staticimg.com/cms/media/3gfl2DgVUqjJ8FnkC7QxhvPmXmPgpt42FrAqklVMr.png",
-                footer: 'Status: Actif' 
-            },
-            type: 'iconNode'
-        }
-    ]);
+    const [nodes, setNodes] = useState<IconNodeType[]>([]);
 
 
 
@@ -75,14 +63,17 @@ const DashboardPage = ()=>{
                         );
                     }else{
                         result.push({
-                            provider: listItem?.provider as Provider || null,
+                            provider: listItem.provider == null ? null : {
+                                ...listItem.provider,
+                                id: listItem.provider._id,
+                                _id: undefined
+                            } as Provider,
                             tradingAgent: null
                         });
                     }
                 });
 
                 parseWorkflowtoNodes(result);
-                // console.log(result);
                 return result;
 
             });
@@ -101,24 +92,49 @@ const DashboardPage = ()=>{
     const parseWorkflowtoNodes = (tradingWorkflow: TradingWorkflowLink[])=>{
         tradingWorkflow.forEach((item: TradingWorkflowLink)=>{
             const tradinAgent = item.tradingAgent;
-            console.log("parsing ", tradinAgent);
+            const provider = item.provider;
+            // console.log("parsing provider", provider);
             if(tradinAgent != null){
-                setNodes([
-                    ...nodes,
-                    {
-                        id: tradinAgent.id,
-                        position: {
-                            x: Math.random()* 400,
-                            y: Math.random()* 400,
-                        },
-                        data: {
-                            header: tradinAgent.name,
-                            icon: getIconFromNatvicePlatform(tradinAgent.platform),
-                            footer: "status: "+tradinAgent.status
-                        },
-                        type: 'iconNode'
-                    }
-                ])
+                setNodes((prev)=>{
+                    return [
+                        ...prev,
+                        {
+                            id: tradinAgent.id,
+                            position: {
+                                x: Math.random()* 600,
+                                y: Math.random()* 600,
+                            },
+                            data: {
+                                header: tradinAgent.name,
+                                icon: getIconFromNatvicePlatform(tradinAgent.platform),
+                                footer: "status: "+tradinAgent.status
+                            },
+                            type: 'iconNode'
+                        }
+                    ]
+                })
+            }
+
+            if(provider != null){
+                setNodes((prev)=>{
+                    return [
+                        ...prev,
+                        {
+                            id: provider.id,
+                            position: {
+                                x: Math.random()* 600,
+                                y: Math.random()* 600,
+                            },
+                            data: {
+                                header: provider.platformName,
+                                icon: getIconFromNatvicePlatform(provider.platform),
+                                footer: "status: "+provider.status
+                            },
+                            type: 'iconNode'
+                        }
+                    ]
+                })
+                
             }
         })
     }
@@ -143,6 +159,10 @@ const DashboardPage = ()=>{
         }
     }
 
+    const onNodesChange = useCallback((changes:any) => {
+        setNodes((nds) => applyNodeChanges(changes, nds));
+    }, []);
+
 
     return(
         <Stack direction={"row"}>
@@ -152,7 +172,7 @@ const DashboardPage = ()=>{
                 <Stack sx={styles.mainContentContainer} >
                     <MainTitle content="Dashboard page" />
                     <Box sx={styles.chartSpace} >
-                        <ReactFlow nodes={nodes} nodeTypes={nodeTypes} >
+                        <ReactFlow nodes={nodes} nodeTypes={nodeTypes} nodesDraggable={true} onNodesChange={onNodesChange}>
                             <Background />
                             <Controls style={styles.chartControl} />
                         </ReactFlow>
