@@ -7,7 +7,7 @@ import axios, { AxiosError, type AxiosResponse } from "axios";
 import { baseBackendUrl, endpointFlow } from "../helpers/common";
 import { type TradingWorkflow, type CustomResponse, type TradingWorkflowLink, type TraderAgent, type Provider, type IconNodeType } from "../helpers/types";
 import { useNavigate, type NavigateFunction } from "react-router-dom";
-import { ReactFlow, Background, Controls, applyNodeChanges } from '@xyflow/react';
+import { ReactFlow, Background, Controls, applyNodeChanges, type Edge } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import IconNode from "../components/workflow/IconNode";
 import getIconFromNatvicePlatform from "../helpers/getIconLinkFromNativePlatform";
@@ -32,8 +32,7 @@ const DashboardPage = ()=>{
 
     const [nodes, setNodes] = useState<IconNodeType[]>([]);
 
-    const [edges, setEdges] = useState<any>(undefined);
-
+    const [edges, setEdges] = useState<Edge[]>([]);
 
 
     const fetchFlow = ()=>{
@@ -75,7 +74,7 @@ const DashboardPage = ()=>{
                     }
                 });
 
-                parseWorkflowtoNodes(result);
+                parseWorkflowtoNodesAndEdges(result);
                 return result;
 
             });
@@ -90,9 +89,9 @@ const DashboardPage = ()=>{
         })
     } 
 
-    // adding & positionning nodes on the flow
+    // adding & positionning nodes on the flow + settting edges
 
-    const parseWorkflowtoNodes = (tradingWorkflow: TradingWorkflowLink[])=>{
+    const parseWorkflowtoNodesAndEdges = (tradingWorkflow: TradingWorkflowLink[])=>{
 
         const xGap = 500; // gap on xdirection
         const yGap = 80; // gap on y direction
@@ -155,7 +154,30 @@ const DashboardPage = ()=>{
                 })
                 
             }
+
+            if(provider!=null && tradinAgent!=null){
+                addEdge(provider.id, tradinAgent.id);
+            }
         })
+    }
+
+
+    const addEdge = (providerId:string, tradingAgentId:string)=>{
+        setEdges(
+            (prev)=>{
+
+
+                return [
+                    ...prev,
+                    {
+                        id: (prev.length +1).toString(),
+                        source: providerId,
+                        target: tradingAgentId,
+                        animated: true
+                    }
+                ]
+            }
+        )
     }
 
     useEffect(()=>{
@@ -191,7 +213,7 @@ const DashboardPage = ()=>{
                 <Stack sx={styles.mainContentContainer} >
                     <MainTitle content="Dashboard page" />
                     <Box sx={styles.chartSpace} >
-                        <ReactFlow nodes={nodes} nodeTypes={nodeTypes} nodesDraggable={true} onNodesChange={onNodesChange}>
+                        <ReactFlow nodes={nodes} nodeTypes={nodeTypes} nodesDraggable={true} edges={edges} onNodesChange={onNodesChange}>
                             <Background />
                             <Controls style={styles.chartControl} />
                         </ReactFlow>

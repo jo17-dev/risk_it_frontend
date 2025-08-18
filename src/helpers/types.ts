@@ -144,21 +144,6 @@ export type TradingWorkflowLink = {provider: Provider | null, tradingAgent: Trad
 
 export type TradingWorkflow = TradingWorkflowLink[];
 
-// export type IconNodeDatas = {
-//   header: string,
-//   icon: string, // link to icon
-//   footer: string,
-// }
-
-// export type IconNodeType = {
-//     id:string,
-//     position: {x:number, y: number},
-//     data: IconNodeDatas,
-//     type?: string
-
-// }
-
-
 export type IconNodeDatas = {
   header: string;
   icon: string;
