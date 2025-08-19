@@ -7,12 +7,13 @@ import axios, { AxiosError, type AxiosResponse } from "axios";
 import { baseBackendUrl, endpointFlow } from "../helpers/common";
 import { type TradingWorkflow, type CustomResponse, type TradingWorkflowLink, type TraderAgent, type Provider, type IconNodeType, type CustomNotif, type ModalContent } from "../helpers/types";
 import { useNavigate, type NavigateFunction } from "react-router-dom";
-import { ReactFlow, Background, Controls, applyNodeChanges, type Edge, type Connection, addEdge } from '@xyflow/react';
+import { ReactFlow, Background, Controls, applyNodeChanges, type Edge, type Connection } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import IconNode from "../components/workflow/IconNode";
 import getIconFromNatvicePlatform from "../helpers/getIconLinkFromNativePlatform";
 import Notification from "../components/Notification";
 import { StatusCode } from "../helpers/StatusCode";
+import CustomisableModal from "../components/modals/CustomisableModal";
 
 
 // custom nodetypes for reactflow
@@ -28,6 +29,9 @@ const modalContent: ModalContent = {
 const DashboardPage = ()=>{
 
     const currentTheme = useTheme();
+
+    const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+    const [targetEdgForModal, setTargetEdgForModal] = useState<Edge | null>(null);
 
 
     const edgeIdSeparator ="___"; // used to separate tradingId & providerId while building edge ids.
@@ -298,8 +302,6 @@ const DashboardPage = ()=>{
                         notifType: "success",
                     });
 
-                    setIsToastOpened(true);
-
                     setEdges((prev)=>{
                         return [
                             ...prev,
@@ -318,6 +320,8 @@ const DashboardPage = ()=>{
                         content : "Sorry, you this connection was not valid",
                         notifType: "error",
                     });
+                })
+                .finally(()=>{
                     setIsToastOpened(true);
                 })
                 return ;
@@ -383,7 +387,9 @@ const DashboardPage = ()=>{
 
     const onEdgeClick = (_e:React.MouseEvent, edge:Edge)=>{
         console.log("clicked on edge:", edge.id);
-        deleteEdge(edge);
+
+        setTargetEdgForModal(edge);
+        setIsModalOpen(true);
 
     }
 
@@ -404,6 +410,14 @@ const DashboardPage = ()=>{
                 </Stack>
             </Stack>
         </Stack>
+        <CustomisableModal 
+         open={isModalOpen} 
+         datas={targetEdgForModal}
+         setOpen={setIsModalOpen}  
+         onActionconfirmed={deleteEdge}
+         onActionCanceled={()=>{ setTargetEdgForModal(null) }}
+         content={modalContent}
+        />
         <Notification 
             content={notifDatas.content}
             notifType={notifDatas.notifType}
