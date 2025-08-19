@@ -1,6 +1,5 @@
 // this the file for all customised types
 
-import type { ReactElement } from "react";
 import { type Node } from '@xyflow/react';
 export type NestedTable<T> = { [key: string]: { [key:string] : T } };
 

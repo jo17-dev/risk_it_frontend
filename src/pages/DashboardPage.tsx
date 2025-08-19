@@ -5,12 +5,13 @@ import MainTitle from "../components/MainTitle";
 import { useCallback, useEffect, useState} from "react";
 import axios, { AxiosError, type AxiosResponse } from "axios";
 import { baseBackendUrl, endpointFlow } from "../helpers/common";
-import { type TradingWorkflow, type CustomResponse, type TradingWorkflowLink, type TraderAgent, type Provider, type IconNodeType } from "../helpers/types";
+import { type TradingWorkflow, type CustomResponse, type TradingWorkflowLink, type TraderAgent, type Provider, type IconNodeType, type CustomNotif } from "../helpers/types";
 import { useNavigate, type NavigateFunction } from "react-router-dom";
-import { ReactFlow, Background, Controls, applyNodeChanges, type Edge } from '@xyflow/react';
+import { ReactFlow, Background, Controls, applyNodeChanges, type Edge, type Connection, addEdge } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import IconNode from "../components/workflow/IconNode";
 import getIconFromNatvicePlatform from "../helpers/getIconLinkFromNativePlatform";
+import Notification from "../components/Notification";
 
 
 // Ajoutez cette constante avant le composant DashboardPage
@@ -34,6 +35,22 @@ const DashboardPage = ()=>{
 
     const [edges, setEdges] = useState<Edge[]>([]);
 
+    // notifications datas manager
+    const [notifDatas, setNotifDatas] = useState<CustomNotif>({
+            content: "",
+            notifType: "success",
+            isDisplayed: false
+    });
+
+    // a hook-like function to open the toast
+    const setIsToastOpened = (value: boolean)=>{
+        setNotifDatas((prev)=>{
+            return {
+                ...prev,
+                isDisplayed: value
+            }
+        });
+    }
 
     const fetchFlow = ()=>{
         setLoading(true);
@@ -156,13 +173,13 @@ const DashboardPage = ()=>{
             }
 
             if(provider!=null && tradinAgent!=null){
-                addEdge(provider.id, tradinAgent.id);
+                parseEdge(provider.id, tradinAgent.id);
             }
         })
     }
 
 
-    const addEdge = (providerId:string, tradingAgentId:string)=>{
+    const parseEdge = (providerId:string, tradingAgentId:string)=>{
         setEdges(
             (prev)=>{
 
@@ -200,12 +217,101 @@ const DashboardPage = ()=>{
         }
     }
 
+    // managment of dragging effect
     const onNodesChange = useCallback((changes:any) => {
         setNodes((nds) => applyNodeChanges(changes, nds));
     }, []);
 
 
+    // verify if a given id belong to a trading agent or not
+    const isTradingAgent = (targetId:string)=>{
+        let i=0;
+        while(i< tradingWorkflow.length){
+            if(tradingWorkflow[i].tradingAgent?.id == targetId){
+                return true;
+            }
+
+            i++;
+        }
+
+        return false;
+    }
+
+    // verify if a given id belong to a provider or not
+    const isProvider = (targetId:string)=>{
+        let i=0;
+        console.log("testing if provider ", tradingWorkflow.length);
+        while(i< tradingWorkflow.length){
+            console.log("it -- ", i, " ", tradingWorkflow[i].provider?.id)
+            if(tradingWorkflow[i].provider?.id == targetId){
+                return true;
+            }
+
+            i++;
+        }
+
+        return false;
+    }
+
+
+    // verify if the connxion is valid: (selr connexon not allowed)
+    const isConnexionValid = useCallback((connection: Connection)=>{
+        if(
+            isProvider(connection.source) && 
+            isTradingAgent(connection.target) && 
+            connection.source != connection.target
+        ){
+            return true;
+        }
+
+        return false;
+    }, [tradingWorkflow]);
+
+    // 2. Gestion des connexions (création d'edges)
+    const onConnect = useCallback(
+        (connection: Connection) => {
+            console.log("connexion", connection);
+            if(isConnexionValid(connection)){
+                // ici on est cens.é faire la req et retrouver le resultat avant de retourner les bon trucs
+                axios.post(baseBackendUrl + endpointFlow, {
+                    providerId: connection.source,
+                    tradingAgentId: connection.target
+                })
+                .then((value: AxiosResponse<CustomResponse>)=>{
+                    console.log("sucess", value.data);
+                    setNotifDatas({
+                        ...notifDatas,
+                        content : "Sorry, you this connection was not valid",
+                        notifType: "success",
+                    });
+                    setEdges((eds) => addEdge(connection, eds));
+                }).catch((reason: AxiosError<CustomResponse>)=>{
+                    console.error(reason.response?.data)
+                    setNotifDatas({
+                        ...notifDatas,
+                        content : "Sorry, you this connection was not valid",
+                        notifType: "error",
+                    });
+                })
+                return 
+            }else{
+                
+                setNotifDatas({
+                    ...notifDatas,
+                    content : "Sorry, you this connection was not valid",
+                    notifType: "error",
+                });
+
+                setIsToastOpened(true)
+            }
+
+            return;
+        },
+        [edges]
+    );
+
     return(
+        <>
         <Stack direction={"row"}>
             <SideBar />
             <Stack>
@@ -213,7 +319,7 @@ const DashboardPage = ()=>{
                 <Stack sx={styles.mainContentContainer} >
                     <MainTitle content="Dashboard page" />
                     <Box sx={styles.chartSpace} >
-                        <ReactFlow nodes={nodes} nodeTypes={nodeTypes} nodesDraggable={true} edges={edges} onNodesChange={onNodesChange}>
+                        <ReactFlow nodes={nodes} nodeTypes={nodeTypes} nodesDraggable={true} edges={edges} onConnect={onConnect} onNodesChange={onNodesChange}>
                             <Background />
                             <Controls style={styles.chartControl} />
                         </ReactFlow>
@@ -221,6 +327,13 @@ const DashboardPage = ()=>{
                 </Stack>
             </Stack>
         </Stack>
+        <Notification 
+            content={notifDatas.content}
+            notifType={notifDatas.notifType}
+            isToastOpened={notifDatas.isDisplayed}
+            setIsToastOpened={setIsToastOpened}
+        />
+        </>
     )
 }
 
