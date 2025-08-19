@@ -5,19 +5,25 @@ import MainTitle from "../components/MainTitle";
 import { useCallback, useEffect, useState} from "react";
 import axios, { AxiosError, type AxiosResponse } from "axios";
 import { baseBackendUrl, endpointFlow } from "../helpers/common";
-import { type TradingWorkflow, type CustomResponse, type TradingWorkflowLink, type TraderAgent, type Provider, type IconNodeType, type CustomNotif } from "../helpers/types";
+import { type TradingWorkflow, type CustomResponse, type TradingWorkflowLink, type TraderAgent, type Provider, type IconNodeType, type CustomNotif, type ModalContent } from "../helpers/types";
 import { useNavigate, type NavigateFunction } from "react-router-dom";
 import { ReactFlow, Background, Controls, applyNodeChanges, type Edge, type Connection, addEdge } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import IconNode from "../components/workflow/IconNode";
 import getIconFromNatvicePlatform from "../helpers/getIconLinkFromNativePlatform";
 import Notification from "../components/Notification";
+import { StatusCode } from "../helpers/StatusCode";
 
 
-// Ajoutez cette constante avant le composant DashboardPage
+// custom nodetypes for reactflow
 const nodeTypes = {
   iconNode: IconNode,
 };
+
+const modalContent: ModalContent = {
+    title: "Warning!",
+    body: "Do you really want to cut this link ?"
+}
 
 const DashboardPage = ()=>{
 
@@ -288,12 +294,12 @@ const DashboardPage = ()=>{
                     console.log("sucess", value.data);
                     setNotifDatas({
                         ...notifDatas,
-                        content : "Sorry, you this connection was not valid",
+                        content : "The connexion the was successfull !",
                         notifType: "success",
                     });
 
                     setIsToastOpened(true);
-                    
+
                     setEdges((prev)=>{
                         return [
                             ...prev,
@@ -332,14 +338,53 @@ const DashboardPage = ()=>{
     );
 
 
+    // detele a workflow link
+    const deleteEdge = (edge: Edge)=>{
+
+        const providerId = edge.source;
+        const tradingAgentId = edge.target;
+        console.log("deleting workflow link");
+
+        axios.delete(baseBackendUrl + endpointFlow, {
+            params: {
+                providerId: providerId,
+                tradingAgentId: tradingAgentId
+            }
+        })
+        .then(()=>{
+            setNotifDatas({
+                ...notifDatas,
+                content : "The related link has successfully been removed",
+                notifType: "success",
+            });
+
+            // removing the link
+            setEdges((prev)=>{
+                return prev.filter(value=>value.id != edge.id)
+            });
+        })
+        .catch((reason: AxiosError<CustomResponse>)=>{
+
+            setNotifDatas({
+                ...notifDatas,
+                content : "Sorry about that: " +
+                    reason.response?.data.code.map(
+                    (value) => StatusCode[value]
+                    ).join('. '),
+                notifType: "error",
+            });
+        })
+        .finally(()=>{
+            setIsToastOpened(true);
+        })
+
+    }
+
+
     const onEdgeClick = (_e:React.MouseEvent, edge:Edge)=>{
         console.log("clicked on edge:", edge.id);
+        deleteEdge(edge);
 
-        // removing the link
-        setEdges((prev)=>{
-
-            return prev.filter(value=>value.id != edge.id)
-        });
     }
 
     return(

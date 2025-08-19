@@ -153,3 +153,9 @@ export type IconNodeDatas = {
 export type IconNodeType = Node<IconNodeDatas> & {
   type: 'iconNode'; // Rend le champ type obligatoire et spécifique
 };
+
+// type for customisable modal content
+export type ModalContent = {
+    title?: string,
+    body?: string
+}
