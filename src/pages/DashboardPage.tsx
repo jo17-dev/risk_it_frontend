@@ -24,6 +24,9 @@ const DashboardPage = ()=>{
     const currentTheme = useTheme();
 
 
+    const edgeIdSeparator ="___"; // used to separate tradingId & providerId while building edge ids.
+
+
     const navigate: NavigateFunction = useNavigate();
     // loading effect
     const [loading, setLoading] = useState<boolean>(false);
@@ -183,11 +186,15 @@ const DashboardPage = ()=>{
         setEdges(
             (prev)=>{
 
+                // filter only uniques values to skip duplicates stuffs. 
+                // honestly i don't know why there's duplicate values. one day i will figure it out..
+                const uniqueValues = prev.filter((value)=> value.id != providerId + edgeIdSeparator + tradingAgentId);
 
                 return [
-                    ...prev,
+                    ...uniqueValues,
                     {
-                        id: (prev.length +1).toString(),
+                        // id: (prev.length +1).toString(),
+                        id: providerId + edgeIdSeparator + tradingAgentId,
                         source: providerId,
                         target: tradingAgentId,
                         animated: true
@@ -284,7 +291,20 @@ const DashboardPage = ()=>{
                         content : "Sorry, you this connection was not valid",
                         notifType: "success",
                     });
-                    setEdges((eds) => addEdge(connection, eds));
+
+                    setIsToastOpened(true);
+                    
+                    setEdges((prev)=>{
+                        return [
+                            ...prev,
+                            {
+                                id: connection.source + edgeIdSeparator + connection.target,
+                                source: connection.source,
+                                target: connection.target
+                            }
+                        ]
+                    })
+                    
                 }).catch((reason: AxiosError<CustomResponse>)=>{
                     console.error(reason.response?.data)
                     setNotifDatas({
@@ -292,8 +312,9 @@ const DashboardPage = ()=>{
                         content : "Sorry, you this connection was not valid",
                         notifType: "error",
                     });
+                    setIsToastOpened(true);
                 })
-                return 
+                return ;
             }else{
                 
                 setNotifDatas({
@@ -302,13 +323,24 @@ const DashboardPage = ()=>{
                     notifType: "error",
                 });
 
-                setIsToastOpened(true)
+                setIsToastOpened(true);
             }
 
             return;
         },
         [edges]
     );
+
+
+    const onEdgeClick = (_e:React.MouseEvent, edge:Edge)=>{
+        console.log("clicked on edge:", edge.id);
+
+        // removing the link
+        setEdges((prev)=>{
+
+            return prev.filter(value=>value.id != edge.id)
+        });
+    }
 
     return(
         <>
@@ -319,7 +351,7 @@ const DashboardPage = ()=>{
                 <Stack sx={styles.mainContentContainer} >
                     <MainTitle content="Dashboard page" />
                     <Box sx={styles.chartSpace} >
-                        <ReactFlow nodes={nodes} nodeTypes={nodeTypes} nodesDraggable={true} edges={edges} onConnect={onConnect} onNodesChange={onNodesChange}>
+                        <ReactFlow nodes={nodes} onEdgeClick={onEdgeClick} nodeTypes={nodeTypes} nodesDraggable={true} edges={edges} onConnect={onConnect} onNodesChange={onNodesChange}>
                             <Background />
                             <Controls style={styles.chartControl} />
                         </ReactFlow>
