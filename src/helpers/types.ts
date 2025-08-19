@@ -159,3 +159,8 @@ export type ModalContent = {
     title?: string,
     body?: string
 }
+
+export interface BouncingLoaderProps {
+  logo?: string;
+  size?: number;
+}

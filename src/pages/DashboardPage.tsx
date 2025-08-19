@@ -4,7 +4,7 @@ import SideBar from "../layouts/SideBar";
 import MainTitle from "../components/MainTitle";
 import { useCallback, useEffect, useState} from "react";
 import axios, { AxiosError, type AxiosResponse } from "axios";
-import { baseBackendUrl, endpointFlow } from "../helpers/common";
+import { baseBackendUrl, blueHalfLogoPath, endpointFlow } from "../helpers/common";
 import { type TradingWorkflow, type CustomResponse, type TradingWorkflowLink, type TraderAgent, type Provider, type IconNodeType, type CustomNotif, type ModalContent } from "../helpers/types";
 import { useNavigate, type NavigateFunction } from "react-router-dom";
 import { ReactFlow, Background, Controls, applyNodeChanges, type Edge, type Connection } from '@xyflow/react';
@@ -14,6 +14,7 @@ import getIconFromNatvicePlatform from "../helpers/getIconLinkFromNativePlatform
 import Notification from "../components/Notification";
 import { StatusCode } from "../helpers/StatusCode";
 import CustomisableModal from "../components/modals/CustomisableModal";
+import BouncingLoader from "../components/animations/BouncingLoader";
 
 
 // custom nodetypes for reactflow
@@ -192,6 +193,7 @@ const DashboardPage = ()=>{
     }
 
 
+    // parse a specific edge given both providerId and tradingAgentId
     const parseEdge = (providerId:string, tradingAgentId:string)=>{
         setEdges(
             (prev)=>{
@@ -217,7 +219,6 @@ const DashboardPage = ()=>{
     useEffect(()=>{
         fetchFlow();
     }, []);
-
 
     // whole styles
     const styles = {
@@ -272,7 +273,11 @@ const DashboardPage = ()=>{
 
 
     // verify if the connxion is valid: (selr connexon not allowed)
-    const isConnexionValid = useCallback((connection: Connection)=>{
+    const isConnexionValid = (connection: Connection)=>{
+        console.log(connection.source);
+        console.log(connection.target);
+        console.log("is provider: ", isProvider(connection.source))
+        console.log("is trader agent: ", isTradingAgent(connection.target))
         if(
             isProvider(connection.source) && 
             isTradingAgent(connection.target) && 
@@ -282,7 +287,7 @@ const DashboardPage = ()=>{
         }
 
         return false;
-    }, [tradingWorkflow]);
+    };
 
     // 2. Gestion des connexions (création d'edges)
     const onConnect = useCallback(
@@ -317,7 +322,7 @@ const DashboardPage = ()=>{
                     console.error(reason.response?.data)
                     setNotifDatas({
                         ...notifDatas,
-                        content : "Sorry, you this connection was not valid",
+                        content : "Sorry, this connection was not valid",
                         notifType: "error",
                     });
                 })
@@ -329,7 +334,7 @@ const DashboardPage = ()=>{
                 
                 setNotifDatas({
                     ...notifDatas,
-                    content : "Sorry, you this connection was not valid",
+                    content : "Sorry, this connection was not valid",
                     notifType: "error",
                 });
 
@@ -338,7 +343,7 @@ const DashboardPage = ()=>{
 
             return;
         },
-        [edges]
+        [edges, tradingWorkflow]
     );
 
 
@@ -387,10 +392,17 @@ const DashboardPage = ()=>{
 
     const onEdgeClick = (_e:React.MouseEvent, edge:Edge)=>{
         console.log("clicked on edge:", edge.id);
-
         setTargetEdgForModal(edge);
         setIsModalOpen(true);
 
+    }
+
+    // handler when we click on a node. i want to redirect to the view if possible
+    const onNodeClick = (_e:React.MouseEvent, targetNode:IconNodeType)=>{
+        console.log("showing infos of the clicked node...");
+        if(isTradingAgent(targetNode.id)){
+            navigate("/dashboard/trading_agents/"+targetNode.id)
+        }
     }
 
     return(
@@ -402,10 +414,25 @@ const DashboardPage = ()=>{
                 <Stack sx={styles.mainContentContainer} >
                     <MainTitle content="Dashboard page" />
                     <Box sx={styles.chartSpace} >
-                        <ReactFlow nodes={nodes} onEdgeClick={onEdgeClick} nodeTypes={nodeTypes} nodesDraggable={true} edges={edges} onConnect={onConnect} onNodesChange={onNodesChange}>
-                            <Background />
-                            <Controls style={styles.chartControl} />
-                        </ReactFlow>
+                        {
+                            loading ?
+                            <BouncingLoader
+                            size={50}
+                            />
+                            :
+                            <ReactFlow nodes={nodes} 
+                            onEdgeClick={onEdgeClick} 
+                            nodeTypes={nodeTypes} 
+                            nodesDraggable={true} 
+                            edges={edges} 
+                            onConnect={onConnect} 
+                            onNodesChange={onNodesChange}
+                            onNodeClick={onNodeClick}>
+                                <Background />
+                                <Controls style={styles.chartControl} />
+                            </ReactFlow>
+                        }
+
                     </Box>
                 </Stack>
             </Stack>
