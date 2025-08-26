@@ -8,7 +8,7 @@ export const goldLightTheme = createTheme({
     palette:{
         mode: "light",
         primary: {
-            main: "#e6c300"
+            main: "#e89f20"
         }
     }
 });
@@ -17,7 +17,7 @@ export const goldDarkTheme = createTheme({
     palette:{
         mode: "dark",
         primary: {
-            main: "#cca300"
+            main: "#b56605"
         }
     }
 });
@@ -41,6 +41,26 @@ export const blueLightTheme = createTheme({
     }
 });
 
+
+export const redLightTheme = createTheme({
+    palette:{
+        mode: "light",
+        primary: {
+            main: "#d60909"
+        }
+    }
+});
+
+
+export const redDarkTheme = createTheme({
+    palette:{
+        mode: "dark",
+        primary: {
+            main: "#730505"
+        }
+    }
+});
+
 export const themeInstances: NestedTable<Theme> = {
     blue: {
         light: blueLightTheme,
@@ -49,5 +69,9 @@ export const themeInstances: NestedTable<Theme> = {
     gold: {
         light: goldLightTheme,
         dark: goldDarkTheme
-    } 
+    },
+    red: {
+        light: redLightTheme,
+        dark: redDarkTheme
+    }
 };

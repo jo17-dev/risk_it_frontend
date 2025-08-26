@@ -105,6 +105,14 @@ const MenuListComposition = ( {sx={}}: {sx?:any} )=> {
                       setCurrentTheme({color: "gold", mode: "dark"});
                       handleClose(e);
                     }}>Gold - Dark</MenuItem>
+                    <MenuItem onClick={(e)=>{
+                      setCurrentTheme({color: "red", mode: "dark"});
+                      handleClose(e);
+                    }}>Red - Dark</MenuItem>
+                    <MenuItem onClick={(e)=>{
+                      setCurrentTheme({color: "red", mode: "light"});
+                      handleClose(e);
+                    }}>Red - Light</MenuItem>
                   </MenuList>
                 </ClickAwayListener>
               </Paper>

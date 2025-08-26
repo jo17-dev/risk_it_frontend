@@ -232,6 +232,9 @@ const DashboardPage = ()=>{
         },
         chartControl: {
             color: currentTheme.palette.primary.main
+        },
+        sidebar: {
+            color: currentTheme.palette.common.white
         }
     }
 
