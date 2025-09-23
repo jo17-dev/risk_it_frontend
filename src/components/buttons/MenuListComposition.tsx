@@ -8,6 +8,7 @@ import MenuItem from '@mui/material/MenuItem';
 import MenuList from '@mui/material/MenuList';
 import Stack from '@mui/material/Stack';
 import { CustomThemeContext } from '../../contexts/CustomThemeContext';
+import PaletteIcon from '@mui/icons-material/Palette';
 
 const MenuListComposition = ( {sx={}}: {sx?:any} )=> {
   const [open, setOpen] = React.useState(false);
@@ -61,6 +62,7 @@ const MenuListComposition = ( {sx={}}: {sx?:any} )=> {
           aria-haspopup="true"
           onClick={handleToggle}
         >
+          <PaletteIcon />
           Theme
         </Button>
         <Popper

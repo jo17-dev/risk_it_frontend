@@ -4,7 +4,7 @@ import SideBar from "../layouts/SideBar";
 import MainTitle from "../components/MainTitle";
 import { useCallback, useEffect, useState} from "react";
 import axios, { AxiosError, type AxiosResponse } from "axios";
-import { baseBackendUrl, blueHalfLogoPath, endpointFlow } from "../helpers/common";
+import { baseBackendUrl, endpointFlow } from "../helpers/common";
 import { type TradingWorkflow, type CustomResponse, type TradingWorkflowLink, type TraderAgent, type Provider, type IconNodeType, type CustomNotif, type ModalContent } from "../helpers/types";
 import { useNavigate, type NavigateFunction } from "react-router-dom";
 import { ReactFlow, Background, Controls, applyNodeChanges, type Edge, type Connection } from '@xyflow/react';
@@ -411,8 +411,8 @@ const DashboardPage = ()=>{
     return(
         <>
         <Stack direction={"row"}>
-            <SideBar />
-            <Stack>
+            {/* <SideBar /> */}
+            <Stack >
                 <Header />
                 <Stack sx={styles.mainContentContainer} >
                     <MainTitle content="Dashboard page" />

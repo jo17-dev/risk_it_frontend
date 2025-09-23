@@ -1,6 +1,8 @@
 import { Button, Stack, useTheme} from "@mui/material";
 import MenuListComposition from "../../components/buttons/MenuListComposition";
 import { Link } from "react-router-dom";
+import AccountBoxIcon from '@mui/icons-material/AccountBox';
+import LogoutIcon from '@mui/icons-material/Logout';
 
 const Header = ()=>{
     const theme = useTheme();
@@ -8,21 +10,22 @@ const Header = ()=>{
         container: {
             alignItems: "center",
             height: "3rem",
-            width: "calc(100vw - 240px)",
+            width: "100vw",
             paddingRight: "2rem",
             backgroundColor: theme.palette.primary.main
         },
         sidebaritem: {
-            color: theme.palette.common.white   
+            color: theme.palette.common.white,
+            textTransform: "capitalize"
         }
     };
     return (
         <Stack direction={"row"} gap={5} justifyContent={"flex-end"} sx={styles.container}>
-            <Button sx={styles.sidebaritem} >Disconnect</Button>
             <Link to={"/dashboard/my_account"} >
-                <Button sx={styles.sidebaritem} >My Profile</Button>
+                <Button sx={styles.sidebaritem} > <AccountBoxIcon />My Profile</Button>
             </Link>
             <MenuListComposition sx={styles.sidebaritem} />
+            <Button sx={styles.sidebaritem} > <LogoutIcon /> Logout </Button>
         </Stack>
     )
 }
