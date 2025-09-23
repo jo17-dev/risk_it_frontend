@@ -1,9 +1,11 @@
-import { Button, Stack} from "@mui/material";
+import { Button, Stack, useTheme} from "@mui/material";
 import { NavLink } from "react-router-dom";
 import MenuListComposition from "../components/buttons/MenuListComposition";
 
 const Header = ({})=>{
     const whereWeAre = window.location.pathname; // the pathname of the app
+
+    const theme = useTheme();
 
     const styles = {
         img:{
@@ -15,6 +17,9 @@ const Header = ({})=>{
         headerContainer: {
             paddingInline: "20%",
             marginTop: "1rem"
+        },
+        sidebaritem:{
+            color: theme.palette.common.white
         }
     }
 

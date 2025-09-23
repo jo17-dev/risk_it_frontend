@@ -1,5 +1,6 @@
 // this the file for all customised types
 
+import { type Node } from '@xyflow/react';
 export type NestedTable<T> = { [key: string]: { [key:string] : T } };
 
 
@@ -135,4 +136,31 @@ export type CustomNotif = {
 // ref stuffs fot datatables
 export interface DataTableRef {
   refresh: () => void;
+}
+
+// NB: les données reçcues via api vont être mappé comme suit::
+export type TradingWorkflowLink = {provider: Provider | null, tradingAgent: TraderAgent | null}
+
+export type TradingWorkflow = TradingWorkflowLink[];
+
+export type IconNodeDatas = {
+  header: string;
+  icon: string;
+  footer: string;
+};
+
+// extention du type Node de React Flow
+export type IconNodeType = Node<IconNodeDatas> & {
+  type: 'iconNode'; // Rend le champ type obligatoire et spécifique
+};
+
+// type for customisable modal content
+export type ModalContent = {
+    title?: string,
+    body?: string
+}
+
+export interface BouncingLoaderProps {
+  logo?: string;
+  size?: number;
 }
