@@ -1,6 +1,5 @@
 import {Box, Stack, useTheme} from "@mui/material";
 import Header from "../layouts/auth/Header";
-import SideBar from "../layouts/SideBar";
 import MainTitle from "../components/MainTitle";
 import { useCallback, useEffect, useState} from "react";
 import axios, { AxiosError, type AxiosResponse } from "axios";

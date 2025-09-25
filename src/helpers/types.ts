@@ -164,3 +164,8 @@ export interface BouncingLoaderProps {
   logo?: string;
   size?: number;
 }
+
+export type DropDownData = {
+    label: string,
+    link?: string
+}
